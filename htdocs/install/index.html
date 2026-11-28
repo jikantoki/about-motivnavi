@@ -137,6 +137,19 @@
             </ul>
           </div>
 
+          <div class="spec-card howto-warn" id="secure-boot">
+            <h2>セキュアブートについて</h2>
+            <p>
+              UEFI設定でセキュアブートが有効になっていると、インストールに失敗します。セキュアブートを無効にしてからインストールしてください。
+            </p>
+            <h3>セキュアブートを無効にしたくない場合</h3>
+            <ul>
+              <li>Rufusの「パーティション構成」を「MBR」にする</li>
+              <li>RufusでISOイメージの書き込みモードを聞かれたら、「DDイメージモードで書き込む」を選択する</li>
+              <li>可能であれば、UEFI設定画面でレガシーブートを有効にする</li>
+            </ul>
+          </div>
+
           <h2 class="howto-phase"><span class="en">Step 1</span>Windows PCでの作業</h2>
           <ol class="howto-steps" start="1" style="counter-reset: howto 0">
             <li class="howto-step">
@@ -168,6 +181,7 @@
             <li class="howto-step">
               <h3>USBブートを最優先にする</h3>
               <p>Motivnavi OSを導入したい端末のUEFI設定を開き、USBブートを最優先にします。</p>
+              <p class="spec-remark">セキュアブートが有効になっている場合は、ここで無効にしてください。無効にしたくない場合は、<a href="#secure-boot">セキュアブートについて</a>をご覧ください。</p>
             </li>
             <li class="howto-step">
               <h3>再起動してライブ起動環境に入る</h3>
