@@ -54,6 +54,8 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
   AzuraCast規格に対応したインターネットラジオプレイヤー **Castify** を同梱しています。
 - **アップデーターによる簡単アップデート**
   Motivnavi OS独自のアプリは、**Motivnavi Updater** によってワンクリックでアップデートすることができます。
+- **Surface用ドライバーのワンクリックインストール**
+  プリインストールの **Surface Driver Installer** を使えば、Surfaceシリーズ向けのドライバー（linux-surface）をワンクリックでインストールできます。
 - **KDEデスクトップを採用**
   タッチスクリーンとの相性と軽量さを考えて、**KDE Plasma** を採用しました。
 - **KDE Connectでスマホ連携**
@@ -92,10 +94,13 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Linux Auto](https://github.com/jikantoki/LinuxAuto)                          | LinuxでAndroid Autoを実行するためのGUI                             |
 | [Mediablue](https://github.com/jikantoki/mediablue)                           | LinuxでBluetooth接続先のメディア再生情報を表示させるGUI            |
 | [Motivnavi Plymouth](https://github.com/jikantoki/motivnavi-plymouth)         | Motivnavi OSの起動画面                                             |
+| [Motivnavi Splash](https://github.com/jikantoki/motivnavi-splash) | Motivnavi OSのログイン後のローディング画面 |
+| [Motivnavi Penguins Eggs](https://github.com/jikantoki/motivnavi-penguins-eggs-d) | Motivnavi OSのインストール画面及びインストール用スクリプト |
 | [Welcome to Motivnavi](https://github.com/jikantoki/motivnavi-welcome)        | Motivnavi OSの全てがわかるスタートアプリ                           |
 | [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター |
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ                   |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム       |
+| [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール |
 | [About Motivnavi OS](https://github.com/jikantoki/about-motivnavi)            | このWebサイト                                                      |
 
 ## 関連プロジェクト

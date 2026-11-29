@@ -744,6 +744,22 @@ strong { color: #fff; font-weight: 700; }
 .repo-icon { width: 24px; height: 24px; color: var(--accent-2); }
 .repo-ext { width: 18px; height: 18px; margin-left: auto; color: var(--muted); }
 .repo-card:hover .repo-ext { color: var(--accent-2); }
+/* 複数リポジトリをまとめたカード */
+.repo-card--group { gap: 0; padding: 0; overflow: hidden; }
+.repo-card--group:hover { border-color: var(--border); box-shadow: none; transform: none; }
+.repo-sub {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: background .25s;
+}
+.repo-sub + .repo-sub { border-top: 1px solid var(--border); }
+.repo-sub:hover { background: rgba(90, 169, 255, 0.08); }
+.repo-sub:hover .repo-ext { color: var(--accent-2); }
 .repo-name { font-size: 18px; font-weight: 600; line-height: 1.4; }
 .repo-desc { flex: 1; color: #c9d2de; font-size: 15px; line-height: 1.7; }
 .repo-path {
@@ -1311,6 +1327,8 @@ strong { color: #fff; font-weight: 700; }
   .spec-card { padding: 22px 20px; }
   .repo-grid { grid-template-columns: 1fr; }
   .repo-card { padding: 20px; }
+  .repo-card--group { padding: 0; }
+  .repo-sub { padding: 20px; }
   .project-card { padding: 0; }
   .project-body { padding: 18px 20px 20px; }
   .page-hero { padding: calc(var(--topbar-h) + 48px) 0 48px; }
