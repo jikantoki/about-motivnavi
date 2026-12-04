@@ -16,10 +16,10 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 
 ## 取り付けイメージ
 
-| Android Auto                                                                                                                                           | Mediablue                                                                                                | 設置例                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| ![車のダッシュボードに取り付けたタブレットで、Android AutoのGoogleマップと音楽プレイヤーを表示している様子](htdocs/images/photos/android-auto-800.jpg) | ![夜の車内で、タブレットにMediablueの再生画面を表示している様子](htdocs/images/photos/mediablue-800.jpg) | ![タブレットを2DINナビの前に被せるように取り付けている様子](htdocs/images/photos/mount-800.jpg)    |
-| Linux AutoでAndroid Autoを表示。Googleマップでのナビと音楽再生を同時に。                                                                               | Mediablueで、Bluetooth接続したスマホの再生中の楽曲情報を表示。                                           | 使わなくなった2DINナビの上に被せて設置。ダッシュボードの上に置かないので、前方の視界を妨げません。 |
+| Android Auto                                                                                                                                           | Mediablue                                                                                                | 設置例                                                                                             | YouTube Cast |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --- |
+| ![車のダッシュボードに取り付けたタブレットで、Android AutoのGoogleマップと音楽プレイヤーを表示している様子](htdocs/images/photos/android-auto-800.jpg) | ![夜の車内で、タブレットにMediablueの再生画面を表示している様子](htdocs/images/photos/mediablue-800.jpg) | ![タブレットを2DINナビの前に被せるように取り付けている様子](htdocs/images/photos/mount-800.jpg)    | ![車内のタブレットに、Motivnavi CastでキャストしたYouTube動画を表示している様子](htdocs/images/photos/youtube-cast-800.jpg) |
+| Linux AutoでAndroid Autoを表示。Googleマップでのナビと音楽再生を同時に。                                                                               | Mediablueで、Bluetooth接続したスマホの再生中の楽曲情報を表示。                                           | 使わなくなった2DINナビの上に被せて設置。ダッシュボードの上に置かないので、前方の視界を妨げません。 | Motivnavi CastでYouTubeをキャスト。スマホで操作しながら大画面で楽しめます。 |
 
 ## スクリーンショット
 
@@ -60,6 +60,10 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
   タッチスクリーンとの相性と軽量さを考えて、**KDE Plasma** を採用しました。
 - **KDE Connectでスマホ連携**
   **KDE Connect** を利用することで、まるでWindowsかのようにスマホとMotivnavi OSをリンクすることができます。
+- **Motivnavi Castでスマホ画面ミラーリング**
+  **Motivnavi Cast** を利用することで、スマートフォンの画面ミラーリング及び遠隔操作が可能となります（Android限定、USBデバッグもしくはWi-Fiデバッグ必須）。
+- **Motivnavi CastでYouTube Castを使う**
+  YouTube Castクライアントがプリインストールされており、スマホで操作しながら大画面でYouTubeを楽しむことができます。
 - **アイコンの巨大化とウィンドウの自動最大化**
   運転中のタッチ操作でもストレスのないよう、アイコンは大きめ、ウィンドウはデフォルトで最大化されます。
 - **欲しいアプリは何でもご自由に**
@@ -101,6 +105,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ                   |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム       |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール |
+| [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信 |
 | [About Motivnavi OS](https://github.com/jikantoki/about-motivnavi)            | このWebサイト                                                      |
 
 ## 関連プロジェクト

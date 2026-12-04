@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v49';
+const CACHE_VERSION = 'v50';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -35,6 +35,8 @@ const PRECACHE_URLS = [
   '/images/photos/mediablue-800.jpg',
   '/images/photos/mount-800.webp',
   '/images/photos/mount-800.jpg',
+  '/images/photos/youtube-cast-800.webp',
+  '/images/photos/youtube-cast-800.jpg',
   '/images/screenshots/aa-map-music-800.webp',
   '/images/screenshots/aa-map-music-800.jpg',
   '/images/screenshots/desktop-launcher-keyboard-800.webp',
