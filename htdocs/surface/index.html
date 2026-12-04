@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Surface Driver Installer | Surfaceのドライバーをワンクリックでインストール</title>
+    <meta
+      name="description"
+      content="Surface Driver Installerは、Linuxを入れたSurface向けに、linux-surfaceのカーネルとドライバーをワンクリックでインストールするアプリです。Motivnavi OSにプリインストール済み。"
+    />
+    <meta name="theme-color" content="#15191d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://motivnavi.enoki.xyz/surface/" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Surface Driver Installer" />
+    <meta property="og:title" content="Surface Driver Installer | Surfaceのドライバーをワンクリックでインストール" />
+    <meta
+      property="og:description"
+      content="Surface Driver Installerは、Linuxを入れたSurface向けに、linux-surfaceのカーネルとドライバーをワンクリックでインストールするアプリです。Motivnavi OSにプリインストール済み。"
+    />
+    <meta property="og:url" content="https://motivnavi.enoki.xyz/surface/" />
+    <meta
+      property="og:image"
+      content="https://motivnavi.enoki.xyz/images/surface/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Surface Driver Installer" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jikantoki" />
+    <meta name="twitter:title" content="Surface Driver Installer | Surfaceのドライバーをワンクリックでインストール" />
+    <meta
+      name="twitter:description"
+      content="Surface Driver Installerは、Linuxを入れたSurface向けに、linux-surfaceのカーネルとドライバーをワンクリックでインストールするアプリです。Motivnavi OSにプリインストール済み。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://motivnavi.enoki.xyz/images/surface/ogp.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/surface/manifest.webmanifest" />
+    <link rel="icon" href="/icons/surface/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/surface/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/surface/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Surface Driver" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/wallpaper/wallpaper.webp"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
+  </head>
+  <body class="theme-app" style="--accent: #5b8def; --accent-2: #a9c4ff; --accent-rgb: 91, 141, 239;">
+    <header class="topbar">
+      <a class="brand" href="/surface/" aria-label="Surface Driver Installer トップへ">
+        <img src="/icons/surface/favicon-64.png" alt="" width="28" height="28" />
+        <span>Surface Driver Installer</span>
+      </a>
+      <nav class="topnav" aria-label="ページ内メニュー">
+        <div class="topnav-links" id="topnavLinks">
+          <a href="#features">特長</a>
+          <a href="#screens">画面</a>
+          <a href="#usage">使い方</a>
+          <a href="#specs">動作環境</a>
+          <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/" aria-current="page"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+            </div>
+          </div>
+          <a href="/">Motivnavi OS</a>
+        </div>
+        <button
+          id="menuBtn"
+          class="menu-btn"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="topnavLinks"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-icon-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <a class="download-btn" href="#download" aria-label="ダウンロード">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+          </svg>
+          <span class="download-label">ダウンロード</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ヒーロー -->
+      <section class="page-hero app-hero" aria-labelledby="page-title">
+        <div class="container">
+          <img
+            class="app-hero-logo"
+            src="/icons/surface/icon-maskable-192.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <p class="eyebrow">linux-surface Installer</p>
+          <h1 id="page-title"><span class="en">Surface Driver Installer</span></h1>
+          <p class="hero-lead">
+            Surfaceのタッチもペンも、Linuxで。<br />
+            専用のカーネルとドライバーを、ワンクリックでインストール。
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+              </svg>
+              ダウンロード
+            </a>
+            <a
+              class="hero-cta"
+              href="https://github.com/jikantoki/surface-driver-installer"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+          <ul class="app-tags" aria-label="対応環境">
+            <li>Motivnavi OSにプリインストール</li>
+            <li>Ubuntu系列のシステムでも利用可能</li>
+            <li>無料・オープンソース</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 概要 -->
+      <section class="section app-intro" aria-label="Surface Driver Installerとは">
+        <div class="container">
+          <div class="about-body">
+            <img
+              class="about-logo"
+              src="/icons/surface/icon-192.png"
+              alt="Surface Driver Installer のアイコン"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div>
+              <p>
+                <strong>Surface Driver Installer</strong>は、Linuxを入れた直後はドライバーが当たっていないSurface向けに、<a href="https://github.com/linux-surface/linux-surface" target="_blank" rel="noopener">linux-surface</a>のカーネルとドライバーをワンクリックで入れるアプリです。
+              </p>
+              <p>
+                Motivnavi OSには最初から入っています。GitHubからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特長 -->
+      <section
+        id="features"
+        class="section features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <h2 id="features-title" class="section-title">
+            <span class="en">Features</span>特長
+          </h2>
+
+          <ul class="feature-grid">
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 9l11 4-5 2-2 5z" /><path d="M5 3v3M2 6h3M3.5 3.5l2 2M9 2v3" />
+                </svg>
+              </div>
+              <h3>ワンクリックでインストール</h3>
+              <p>
+                署名鍵とリポジトリの登録から、Surface用のカーネル・ヘッダー、タッチやペン用のドライバー、セキュアブート用の鍵まで、順番に自動でインストールします。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="14" rx="2" /><path d="M6 9h6M6 13h9M16 9h2" /><path d="M8 21h8" />
+                </svg>
+              </div>
+              <h3>今の状態がひと目でわかる</h3>
+              <p>
+                機種・OS・実行中のカーネル・セキュアブートの状態と、各パッケージが入っているかを画面に表示します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+                </svg>
+              </div>
+              <h3>アンインストールも安全に</h3>
+              <p>
+                入れたパッケージを削除するときは、標準の部品への差し替えも同時に行います。Surface以外のカーネルがなければ標準のカーネルを自動で入れて、起動できなくなるのを防ぎます。
+              </p>
+              <p>
+                実行の前にシミュレーションして、関係ないパッケージが消えそうなら中止します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>管理者の操作は必要なときだけ</h3>
+              <p>
+                管理者の権限が必要な処理だけ、パスワード入力の画面を出して実行します。処理中はウィンドウを閉じられないので、途中で止まる心配がありません。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2v10" /><path d="M18.4 6.6a9 9 0 1 1-12.8 0" />
+                </svg>
+              </div>
+              <h3>終わったら再起動するだけ</h3>
+              <p>
+                インストールが終わると「再起動しますか？」と聞かれます。再起動すれば、Surface用のカーネルで起動します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="7.5" cy="15.5" r="4.5" /><path d="M10.5 12.5 21 2M17 6l3 3M15 8l2 2" />
+                </svg>
+              </div>
+              <h3>セキュアブートにも対応</h3>
+              <p>
+                セキュアブート用の署名鍵（MOK）も一緒に入れます。再起動したときの手順は「使い方」をご覧ください。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 画面 -->
+      <section
+        id="screens"
+        class="section screenshots"
+        aria-labelledby="screens-title"
+      >
+        <div class="container">
+          <h2 id="screens-title" class="section-title">
+            <span class="en">Screenshots</span>画面
+          </h2>
+          <div class="app-shots app-shots--single">
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/surface/main.jpg"
+                data-full="/images/surface/main.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/surface/main-800.webp  800w,
+                      /images/surface/main.webp     1280w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                  />
+                  <img
+                    src="/images/surface/main-800.jpg"
+                    srcset="
+                      /images/surface/main-800.jpg  800w,
+                      /images/surface/main.jpg     1280w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="Surface Driver Installerの画面。機種・OS・カーネル・セキュアブートの状態と、各パッケージのインストール状況、インストールボタンが並んでいる"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                Surface Driver Installerの画面。機種やカーネルの状態と、パッケージの導入状況を表示します。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 使い方 -->
+      <section id="usage" class="section howto" aria-labelledby="usage-title">
+        <div class="container">
+          <h2 id="usage-title" class="section-title">
+            <span class="en">How to Use</span>使い方
+          </h2>
+
+          <h3 class="howto-phase"><span class="en">Install</span>ドライバーを入れる</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>Surface Driver Installerを起動する</h3>
+              <p>アプリメニューの「Surface Driver Installer」から起動します。</p>
+            </li>
+            <li class="howto-step">
+              <h3>「インストール」を押す</h3>
+              <p>パスワードを聞かれたら入力します。進み具合は画面に表示されます。</p>
+            </li>
+            <li class="howto-step">
+              <h3>再起動する</h3>
+              <p>完了すると「再起動しますか？」と聞かれるので、再起動します。</p>
+              <p class="spec-remark">セキュアブートが有効な場合は、再起動したときに青い画面（MOK manager）が出ます。Enroll MOK → Continue → Yes → パスワード「surface」→ Reboot の順に進めてください。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ダウンロード -->
+      <section
+        id="download"
+        class="section app-download"
+        aria-labelledby="download-title"
+      >
+        <div class="container">
+          <h2 id="download-title" class="section-title">
+            <span class="en">Download</span>ダウンロード
+          </h2>
+
+          <div class="app-dl-grid">
+            <div class="spec-card">
+              <p class="app-dl-label">Motivnavi OSをお使いの方</p>
+              <h3>プリインストール済みです</h3>
+              <p>
+                Motivnavi OSには最初からSurface Driver Installerが入っています。アプリメニューの「Surface Driver Installer」から起動してください。
+              </p>
+              <a class="card-link" href="/">Motivnavi OSについて <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
+              <h3>GitHubからダウンロード</h3>
+              <p>
+                GitHubのリンクからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。端末で次のコマンドを実行すると、debパッケージを作ってインストールします。
+              </p>
+<pre class="code-block"><code>git clone https://github.com/jikantoki/surface-driver-installer.git
+cd surface-driver-installer
+bash build.sh
+sudo apt install ./dist/surface-driver-installer.deb</code></pre>
+              <p class="spec-remark">
+                画面の表示にはPyQt6のWebEngineを使います。入っていない場合は、ふだん使っているブラウザで開きます。
+              </p>
+              <a
+                class="dl-btn"
+                href="https://github.com/jikantoki/surface-driver-installer"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHubで見る
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-versions">
+            <h3>コマンドで操作する</h3>
+            <dl class="dl-meta">
+              <dt><code>surface-driver-installer</code></dt>
+              <dd>起動する</dd>
+              <dt><code>surface-driver-installer --browser</code></dt>
+              <dd>専用ウィンドウではなく、ブラウザで開く</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 動作環境 -->
+      <section id="specs" class="section specs" aria-labelledby="specs-title">
+        <div class="container">
+          <h2 id="specs-title" class="section-title">
+            <span class="en">Requirements</span>動作環境
+          </h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table app-spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">OS</th>
+                  <td>Motivnavi OS、Kubuntu 26.04 LTS（amd64）<small>linux-surfaceのリポジトリはamd64（64ビット）専用です</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">機種</th>
+                  <td>Microsoft Surfaceシリーズ<small>linux-surfaceが対応している機種</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">ネットワーク</th>
+                  <td>インターネットに接続できること<small>パッケージのダウンロードに使います</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-card howto-warn app-warn">
+            <h2>ご注意</h2>
+            <p>Surface以外の機種に入れても効果はなく、カーネルが置き換わります（インストールの前に確認が表示されます）。</p>
+            <p>linux-surfaceは、LinuxでSurfaceを動かすためのコミュニティのプロジェクトです。本ソフトウェアはMicrosoftとは関係ありません。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- リポジトリ -->
+      <section id="repo" class="section repos" aria-labelledby="repo-title">
+        <div class="container">
+          <h2 id="repo-title" class="section-title">
+            <span class="en">Repository</span>リポジトリ
+          </h2>
+          <ul class="repo-grid">
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/surface-driver-installer"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">Surface Driver Installer</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">Surface用のドライバーをワンクリックでインストール</span>
+                <span class="repo-path">github.com/jikantoki/surface-driver-installer</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi OS</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">中古の2 in 1タブレットをカーナビに生まれ変わらせるLinux派生OS。Surface Driver Installerがプリインストールされています。</span>
+                <span class="repo-path">motivnavi.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/about/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/enoki-192.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">製作者</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">エノキ電気（ENOKI ELECTRONICS）。不具合やご質問などがあれば、お気軽にご連絡ください。</span>
+                <span class="repo-path">motivnavi.enoki.xyz/about/</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="container">
+        <img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />
+        <p>
+          Surface Driver Installer &copy; <span id="year">2026</span> エノキ電気 ・
+          <a href="/">Motivnavi OS</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

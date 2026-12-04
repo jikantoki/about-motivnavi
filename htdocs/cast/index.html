@@ -70,9 +70,9 @@
       type="image/webp"
     />
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/cast.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
   </head>
-  <body class="theme-cast">
+  <body class="theme-app" style="--accent: #35c9b8; --accent-2: #7fe3d6; --accent-rgb: 53, 201, 184;">
     <header class="topbar">
       <a class="brand" href="/cast/" aria-label="Motivnavi Cast トップへ">
         <img src="/icons/cast/favicon-64.png" alt="" width="28" height="28" />
@@ -85,6 +85,22 @@
           <a href="#usage">使い方</a>
           <a href="#specs">動作環境</a>
           <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/" aria-current="page"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+            </div>
+          </div>
           <a href="/">Motivnavi OS</a>
         </div>
         <button
@@ -111,10 +127,10 @@
 
     <main id="top">
       <!-- ヒーロー -->
-      <section class="page-hero cast-hero" aria-labelledby="page-title">
-        <div class="container cast-hero-inner">
+      <section class="page-hero app-hero" aria-labelledby="page-title" style="background-image: url('/images/photos/youtube-cast.jpg'); background-image: image-set(url('/images/photos/youtube-cast.webp') type('image/webp'), url('/images/photos/youtube-cast.jpg') type('image/jpeg'));">
+        <div class="container">
           <img
-            class="cast-hero-logo"
+            class="app-hero-logo"
             src="/icons/cast/icon-maskable-192.png"
             alt=""
             width="96"
@@ -147,7 +163,7 @@
               GitHub
             </a>
           </div>
-          <ul class="cast-tags" aria-label="対応環境">
+          <ul class="app-tags" aria-label="対応環境">
             <li>Motivnavi OSにプリインストール</li>
             <li>Ubuntu系列のシステムでも利用可能</li>
             <li>無料・オープンソース</li>
@@ -156,7 +172,7 @@
       </section>
 
       <!-- 概要 -->
-      <section class="section cast-intro" aria-label="Motivnavi Castとは">
+      <section class="section app-intro" aria-label="Motivnavi Castとは">
         <div class="container">
           <div class="about-body">
             <img
@@ -335,7 +351,7 @@
           <h2 id="screens-title" class="section-title">
             <span class="en">Screenshots</span>画面
           </h2>
-          <div class="cast-shots">
+          <div class="app-shots">
             <figure class="shot">
               <a
                 class="shot-link"
@@ -522,7 +538,7 @@
       <!-- ダウンロード -->
       <section
         id="download"
-        class="section cast-download"
+        class="section app-download"
         aria-labelledby="download-title"
       >
         <div class="container">
@@ -530,9 +546,9 @@
             <span class="en">Download</span>ダウンロード
           </h2>
 
-          <div class="cast-dl-grid">
+          <div class="app-dl-grid">
             <div class="spec-card">
-              <p class="cast-dl-label">Motivnavi OSをお使いの方</p>
+              <p class="app-dl-label">Motivnavi OSをお使いの方</p>
               <h3>プリインストール済みです</h3>
               <p>
                 Motivnavi OSには最初からMotivnavi Castが入っています。アプリメニューの「Motivnavi Cast」から起動してください。
@@ -540,8 +556,8 @@
               <a class="card-link" href="/">Motivnavi OSについて <span aria-hidden="true">→</span></a>
             </div>
 
-            <div class="spec-card cast-dl-main">
-              <p class="cast-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
               <h3>GitHubからダウンロード</h3>
               <p>
                 GitHubのリンクからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。端末で次のコマンドを実行すると、debパッケージを作ってインストールします。
@@ -590,7 +606,7 @@ sudo apt install ./dist/motivnavi-cast.deb</code></pre>
             <span class="en">Requirements</span>動作環境
           </h2>
           <div class="spec-table-wrap">
-            <table class="spec-table cast-spec-table">
+            <table class="spec-table app-spec-table">
               <tbody>
                 <tr>
                   <th scope="row">OS</th>
@@ -616,7 +632,7 @@ sudo apt install ./dist/motivnavi-cast.deb</code></pre>
             </table>
           </div>
 
-          <div class="spec-card howto-warn cast-warn">
+          <div class="spec-card howto-warn app-warn">
             <h2>ご注意</h2>
             <p>
               YouTubeのキャストには非公開のLounge APIを使っています。YouTube側の変更で、予告なく動かなくなる可能性があります。
@@ -663,7 +679,7 @@ sudo apt install ./dist/motivnavi-cast.deb</code></pre>
               <a class="repo-card" href="/">
                 <span class="repo-head">
                   <img
-                    class="cast-os-icon"
+                    class="app-os-icon"
                     src="/icons/favicon-64.png"
                     alt=""
                     width="24"
@@ -682,7 +698,7 @@ sudo apt install ./dist/motivnavi-cast.deb</code></pre>
               <a class="repo-card" href="/about/">
                 <span class="repo-head">
                   <img
-                    class="cast-os-icon"
+                    class="app-os-icon"
                     src="/icons/enoki-192.png"
                     alt=""
                     width="24"

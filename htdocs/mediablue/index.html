@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mediablue | Bluetoothの音楽再生とハンズフリー通話</title>
+    <meta
+      name="description"
+      content="Mediablueは、Ubuntu系列のLinuxをBluetoothのオーディオ受信機とハンズフリー機器にする車載向けアプリです。スマホの音楽を再生し、曲情報を大きく表示します。Motivnavi OSにプリインストール済み。"
+    />
+    <meta name="theme-color" content="#15191d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://motivnavi.enoki.xyz/mediablue/" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mediablue" />
+    <meta property="og:title" content="Mediablue | Bluetoothの音楽再生とハンズフリー通話" />
+    <meta
+      property="og:description"
+      content="Mediablueは、Ubuntu系列のLinuxをBluetoothのオーディオ受信機とハンズフリー機器にする車載向けアプリです。スマホの音楽を再生し、曲情報を大きく表示します。Motivnavi OSにプリインストール済み。"
+    />
+    <meta property="og:url" content="https://motivnavi.enoki.xyz/mediablue/" />
+    <meta
+      property="og:image"
+      content="https://motivnavi.enoki.xyz/images/mediablue/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mediablue" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jikantoki" />
+    <meta name="twitter:title" content="Mediablue | Bluetoothの音楽再生とハンズフリー通話" />
+    <meta
+      name="twitter:description"
+      content="Mediablueは、Ubuntu系列のLinuxをBluetoothのオーディオ受信機とハンズフリー機器にする車載向けアプリです。スマホの音楽を再生し、曲情報を大きく表示します。Motivnavi OSにプリインストール済み。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://motivnavi.enoki.xyz/images/mediablue/ogp.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/mediablue/manifest.webmanifest" />
+    <link rel="icon" href="/icons/mediablue/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/mediablue/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/mediablue/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Mediablue" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/photos/mediablue.webp"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
+  </head>
+  <body class="theme-app" style="--accent: #22d3ee; --accent-2: #8ff0ff; --accent-rgb: 34, 211, 238;">
+    <header class="topbar">
+      <a class="brand" href="/mediablue/" aria-label="Mediablue トップへ">
+        <img src="/icons/mediablue/favicon-64.png" alt="" width="28" height="28" />
+        <span>Mediablue</span>
+      </a>
+      <nav class="topnav" aria-label="ページ内メニュー">
+        <div class="topnav-links" id="topnavLinks">
+          <a href="#features">特長</a>
+          <a href="#screens">画面</a>
+          <a href="#usage">使い方</a>
+          <a href="#specs">動作環境</a>
+          <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/" aria-current="page"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+            </div>
+          </div>
+          <a href="/">Motivnavi OS</a>
+        </div>
+        <button
+          id="menuBtn"
+          class="menu-btn"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="topnavLinks"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-icon-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <a class="download-btn" href="#download" aria-label="ダウンロード">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+          </svg>
+          <span class="download-label">ダウンロード</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ヒーロー -->
+      <section class="page-hero app-hero" aria-labelledby="page-title" style="background-image: url('/images/photos/mediablue.jpg'); background-image: image-set(url('/images/photos/mediablue.webp') type('image/webp'), url('/images/photos/mediablue.jpg') type('image/jpeg'));">
+        <div class="container">
+          <img
+            class="app-hero-logo"
+            src="/icons/mediablue/icon-maskable-192.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <p class="eyebrow">Bluetooth Audio & Hands-free</p>
+          <h1 id="page-title"><span class="en">Mediablue</span></h1>
+          <p class="hero-lead">
+            スマホの音楽を、Bluetoothでカーオーディオに。<br />
+            曲名の表示もハンズフリー通話も、これひとつで。
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+              </svg>
+              ダウンロード
+            </a>
+            <a
+              class="hero-cta"
+              href="https://github.com/jikantoki/mediablue"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+          <ul class="app-tags" aria-label="対応環境">
+            <li>Motivnavi OSにプリインストール</li>
+            <li>Ubuntu系列のシステムでも利用可能</li>
+            <li>無料・オープンソース</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 概要 -->
+      <section class="section app-intro" aria-label="Mediablueとは">
+        <div class="container">
+          <div class="about-body">
+            <img
+              class="about-logo"
+              src="/icons/mediablue/icon-192.png"
+              alt="Mediablue のアイコン"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div>
+              <p>
+                <strong>Mediablue</strong>は、Ubuntu系列のLinuxを<strong>Bluetoothのオーディオ受信機（A2DP Sink）</strong>と<strong>ハンズフリー機器（HFP）</strong>にする、車載向けのアプリです。スマホから流した音楽を再生し、曲名・アーティスト・再生時間を大きく表示します。
+              </p>
+              <p>
+                Motivnavi OSには最初から入っています。GitHubからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特長 -->
+      <section
+        id="features"
+        class="section features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <h2 id="features-title" class="section-title">
+            <span class="en">Features</span>特長
+          </h2>
+
+          <ul class="feature-grid">
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <h3>再生中の曲情報を大きく表示</h3>
+              <p>
+                スマホからBluetoothで流した音楽の曲名・アーティスト・アルバム・再生時間を、リアルタイムで表示します。
+              </p>
+              <p>
+                再生・一時停止・曲送り・シークも画面から操作できます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0" />
+                </svg>
+              </div>
+              <h3>高音質のBluetoothオーディオ</h3>
+              <p>
+                AAC・SBC・LDAC・aptXでの受信に対応しています。スマホの音楽を、そのままカーオーディオで楽しめます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                </svg>
+              </div>
+              <h3>ハンズフリー通話</h3>
+              <p>
+                車載のマイクとスピーカーで通話できます。着信は大きなポップアップで知らせ、応答・拒否もワンタップ。テンキーから発信もできます。
+              </p>
+              <p>
+                スマホのバッテリー残量と電波の強さも表示します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 7l10 10-5 5V2l5 5L7 17" />
+                </svg>
+              </div>
+              <h3>Bluetoothの管理も画面から</h3>
+              <p>
+                周りの機器を探してペアリングしたり、Bluetoothの電源や検出可能モードを切り替えたりできます。
+              </p>
+              <p>
+                Bluetoothがオフになっていると画面で知らせ、ワンタップでオンに戻せます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+                </svg>
+              </div>
+              <h3>音量と出力先の切り替え</h3>
+              <p>
+                マスター音量やミュート、HDMI・3.5mmジャック・USB DACなどの出力先、マイクの入力レベルを画面から設定できます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10" /><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11" /><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4.6 15.4a1.5 1.5 0 0 1 2.3-1.9L9 15.5" />
+                </svg>
+              </div>
+              <h3>車載向けの見やすい画面</h3>
+              <p>
+                タッチ操作しやすい大きなボタンと、夜でも見やすいダークテーマ。車載のワイド液晶からスマホまで、画面の大きさに合わせて表示します。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 画面 -->
+      <section
+        id="screens"
+        class="section screenshots"
+        aria-labelledby="screens-title"
+      >
+        <div class="container">
+          <h2 id="screens-title" class="section-title">
+            <span class="en">Screenshots</span>画面
+          </h2>
+          <div class="app-shots app-shots--single">
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/photos/mediablue.jpg"
+                data-full="/images/photos/mediablue.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/photos/mediablue-800.webp  800w,
+                      /images/photos/mediablue.webp     1600w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                  />
+                  <img
+                    src="/images/photos/mediablue-800.jpg"
+                    srcset="
+                      /images/photos/mediablue-800.jpg  800w,
+                      /images/photos/mediablue.jpg     1600w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                    width="1600"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                    alt="夜の車内で、タブレットにMediablueの再生画面（曲名・アーティスト・再生ボタン）を表示している様子"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                Mediablueで、Bluetooth接続したスマホの再生中の楽曲情報を表示。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 使い方 -->
+      <section id="usage" class="section howto" aria-labelledby="usage-title">
+        <div class="container">
+          <h2 id="usage-title" class="section-title">
+            <span class="en">How to Use</span>使い方
+          </h2>
+
+          <h3 class="howto-phase"><span class="en">Pairing</span>スマホとつないで音楽を聴く</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>Mediablueを起動する</h3>
+              <p>アプリメニューの「Mediablue」から起動します。</p>
+            </li>
+            <li class="howto-step">
+              <h3>スマホとペアリングする</h3>
+              <p>スマホのBluetooth設定で、Motivnavi OSの端末を選んでペアリングします。Mediablueの画面から周りの機器を探してペアリングすることもできます。</p>
+            </li>
+            <li class="howto-step">
+              <h3>スマホで音楽を再生する</h3>
+              <p>スマホで音楽を再生すると、端末から音が出て、曲名やアーティストが表示されます。電話がかかってきたら、画面から応答できます。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ダウンロード -->
+      <section
+        id="download"
+        class="section app-download"
+        aria-labelledby="download-title"
+      >
+        <div class="container">
+          <h2 id="download-title" class="section-title">
+            <span class="en">Download</span>ダウンロード
+          </h2>
+
+          <div class="app-dl-grid">
+            <div class="spec-card">
+              <p class="app-dl-label">Motivnavi OSをお使いの方</p>
+              <h3>プリインストール済みです</h3>
+              <p>
+                Motivnavi OSには最初からMediablueが入っていて、Bluetoothの設定も済んでいます。アプリメニューの「Mediablue」から起動してください。
+              </p>
+              <a class="card-link" href="/">Motivnavi OSについて <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
+              <h3>GitHubからダウンロード</h3>
+              <p>
+                GitHubのリンクからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。端末で次のコマンドを実行すると、debパッケージを作ってインストールします。
+              </p>
+<pre class="code-block"><code>git clone https://github.com/jikantoki/mediablue.git
+cd mediablue
+bash scripts/build-deb.sh
+sudo apt install ./dist/mediablue.deb</code></pre>
+              <p class="spec-remark">
+                ビルドにはRust / Tauriのビルド環境を使います。BlueZでA2DP Sink・HFPを有効にする設定も必要です。詳しい手順はリポジトリのREADMEをご覧ください。Dockerで動かすWeb版もあります。
+              </p>
+              <a
+                class="dl-btn"
+                href="https://github.com/jikantoki/mediablue"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHubで見る
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-versions">
+            <h3>コマンドで操作する</h3>
+            <dl class="dl-meta">
+              <dt><code>mediablue</code></dt>
+              <dd>起動する</dd>
+              <dt><code>mediablue --fullscreen</code></dt>
+              <dd>全画面で起動する（車載ディスプレイ向け）</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 動作環境 -->
+      <section id="specs" class="section specs" aria-labelledby="specs-title">
+        <div class="container">
+          <h2 id="specs-title" class="section-title">
+            <span class="en">Requirements</span>動作環境
+          </h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table app-spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">OS</th>
+                  <td>Motivnavi OS、Ubuntu 22.04 LTS / 24.04 LTS（推奨）などUbuntu系列のシステム<small>debは、ビルドしたUbuntuと同じか新しいUbuntuでのみ動きます</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">Bluetooth</th>
+                  <td>Bluetooth 4.0以降に対応したUSBドングル、または内蔵のBluetooth</td>
+                </tr>
+                <tr>
+                  <th scope="row">オーディオ</th>
+                  <td>PipeWire + WirePlumber（推奨）、またはPulseAudio</td>
+                </tr>
+                <tr>
+                  <th scope="row">スマホ</th>
+                  <td>iPhone / Androidなど、Bluetoothで音楽を送れる機器</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- リポジトリ -->
+      <section id="repo" class="section repos" aria-labelledby="repo-title">
+        <div class="container">
+          <h2 id="repo-title" class="section-title">
+            <span class="en">Repository</span>リポジトリ
+          </h2>
+          <ul class="repo-grid">
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/mediablue"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">Mediablue</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">LinuxでBluetooth接続先のメディア再生情報を表示させるGUI</span>
+                <span class="repo-path">github.com/jikantoki/mediablue</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi OS</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">中古の2 in 1タブレットをカーナビに生まれ変わらせるLinux派生OS。Mediablueがプリインストールされています。</span>
+                <span class="repo-path">motivnavi.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/about/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/enoki-192.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">製作者</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">エノキ電気（ENOKI ELECTRONICS）。不具合やご質問などがあれば、お気軽にご連絡ください。</span>
+                <span class="repo-path">motivnavi.enoki.xyz/about/</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="container">
+        <img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />
+        <p>
+          Mediablue &copy; <span id="year">2026</span> エノキ電気 ・
+          <a href="/">Motivnavi OS</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

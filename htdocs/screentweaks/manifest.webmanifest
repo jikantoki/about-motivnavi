@@ -1,0 +1,39 @@
+{
+  "name": "Motivnavi Screentweaks",
+  "short_name": "Screentweaks",
+  "description": "Motivnavi Screentweaks（スクリーン設定）は、KDE Plasmaの画面の持続時間を、PCモードとカーナビモードの2つから選んで切り替えるアプリです。カーナビモードではエンジンを切ると3秒でスリープします。",
+  "lang": "ja",
+  "id": "/screentweaks/",
+  "start_url": "/screentweaks/",
+  "scope": "/screentweaks/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/screentweaks/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/screentweaks/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/screentweaks/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/screentweaks/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

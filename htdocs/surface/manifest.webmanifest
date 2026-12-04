@@ -1,0 +1,39 @@
+{
+  "name": "Surface Driver Installer",
+  "short_name": "Surface Driver",
+  "description": "Surface Driver Installerは、Linuxを入れたSurface向けに、linux-surfaceのカーネルとドライバーをワンクリックでインストールするアプリです。Motivnavi OSにプリインストール済み。",
+  "lang": "ja",
+  "id": "/surface/",
+  "start_url": "/surface/",
+  "scope": "/surface/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/surface/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/surface/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/surface/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/surface/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

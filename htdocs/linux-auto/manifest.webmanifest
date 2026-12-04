@@ -1,0 +1,39 @@
+{
+  "name": "Linux Auto",
+  "short_name": "Linux Auto",
+  "description": "Linux Autoは、Ubuntu系列のLinuxでAndroid Autoを使えるようにするアプリです。USB・Wi-Fi接続に対応し、面倒なコマンドなしでワンクリックで接続できます。Motivnavi OSにプリインストール済み。",
+  "lang": "ja",
+  "id": "/linux-auto/",
+  "start_url": "/linux-auto/",
+  "scope": "/linux-auto/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/linux-auto/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/linux-auto/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/linux-auto/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/linux-auto/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

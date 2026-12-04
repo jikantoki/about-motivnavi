@@ -95,16 +95,16 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | 名前                                                                          | 説明                                                               |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
 | [Castify](https://github.com/jikantoki/castify)                               | インターネットラジオ視聴クライアント                               |
-| [Linux Auto](https://github.com/jikantoki/LinuxAuto)                          | LinuxでAndroid Autoを実行するためのGUI                             |
-| [Mediablue](https://github.com/jikantoki/mediablue)                           | LinuxでBluetooth接続先のメディア再生情報を表示させるGUI            |
+| [Linux Auto](https://github.com/jikantoki/LinuxAuto)                          | LinuxでAndroid Autoを実行するためのGUI（紹介ページ：[/linux-auto/](https://motivnavi.enoki.xyz/linux-auto/)） |
+| [Mediablue](https://github.com/jikantoki/mediablue)                           | LinuxでBluetooth接続先のメディア再生情報を表示させるGUI（紹介ページ：[/mediablue/](https://motivnavi.enoki.xyz/mediablue/)） |
 | [Motivnavi Plymouth](https://github.com/jikantoki/motivnavi-plymouth)         | Motivnavi OSの起動画面                                             |
 | [Motivnavi Splash](https://github.com/jikantoki/motivnavi-splash) | Motivnavi OSのログイン後のローディング画面 |
 | [Motivnavi Penguins Eggs](https://github.com/jikantoki/motivnavi-penguins-eggs-d) | Motivnavi OSのインストール画面及びインストール用スクリプト |
 | [Welcome to Motivnavi](https://github.com/jikantoki/motivnavi-welcome)        | Motivnavi OSの全てがわかるスタートアプリ                           |
-| [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター |
-| [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ                   |
-| [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム       |
-| [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール |
+| [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター（紹介ページ：[/updater/](https://motivnavi.enoki.xyz/updater/)） |
+| [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ（紹介ページ：[/screentweaks/](https://motivnavi.enoki.xyz/screentweaks/)） |
+| [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
+| [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール（紹介ページ：[/surface/](https://motivnavi.enoki.xyz/surface/)） |
 | [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信（紹介ページ：[/cast/](https://motivnavi.enoki.xyz/cast/)） |
 | [About Motivnavi OS](https://github.com/jikantoki/about-motivnavi)            | このWebサイト                                                      |
 
@@ -163,22 +163,22 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
-    ├── cast/
-    │   ├── index.html       # Motivnavi Cast 紹介ページ（/cast/）。単体でMotivnavi Castのホームページとしても動作
-    │   └── manifest.webmanifest # /cast/ 用のPWAマニフェスト
+    ├── cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/
+    │   ├── index.html       # アプリ紹介ページ（/cast/ など）。それぞれ単体でアプリのホームページとしても動作
+    │   └── manifest.webmanifest # 各アプリ紹介ページ用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト
     ├── sw.js                # Service Worker（オフライン対応）
     ├── css/style.css
-    ├── css/cast.css         # /cast/ 専用の追加スタイル（ティールのアクセントカラー）
+    ├── css/apps.css         # アプリ紹介ページ共通のスタイル（色は各ページの body の --accent で指定）
     ├── js/app.js            # SW登録・背景スライド・機能名のタイプ表示・ハンバーガーメニュー・写真の拡大表示
     ├── icons/               # favicon / 192 / 512 / maskable / apple-touch / エノキ電気ロゴ
-    │   └── cast/            # Motivnavi Cast 用のアイコン
+    │   └── cast/ linux-auto/ … # 各アプリのアイコン（favicon / 192 / 512 / maskable / apple-touch）
     └── images/
         ├── ogp.jpg / ogp.webp # OGP画像（トップページにも表示）
         ├── wallpaper/       # トップの背景スライド（3秒ごとに切り替え）
         ├── photos/          # 取り付けイメージ写真（800px / 1600px）
         ├── screenshots/     # スクリーンショット（800px / 1600px）
-        ├── cast/            # Motivnavi Cast 紹介ページ用の画像・OGP画像
+        ├── cast/ linux-auto/ … # 各アプリ紹介ページ用の画像・OGP画像
         └── pwa/             # PWA インストール画面用のスクリーンショット
 ```
 

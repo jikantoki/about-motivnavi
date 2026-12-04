@@ -1,0 +1,39 @@
+{
+  "name": "Mediablue",
+  "short_name": "Mediablue",
+  "description": "Mediablueは、Ubuntu系列のLinuxをBluetoothのオーディオ受信機とハンズフリー機器にする車載向けアプリです。スマホの音楽を再生し、曲情報を大きく表示します。Motivnavi OSにプリインストール済み。",
+  "lang": "ja",
+  "id": "/mediablue/",
+  "start_url": "/mediablue/",
+  "scope": "/mediablue/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/mediablue/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/mediablue/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/mediablue/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/mediablue/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

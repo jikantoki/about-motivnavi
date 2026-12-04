@@ -83,6 +83,22 @@
           <a href="#gallery">写真</a>
           <a href="#screenshots">画面</a>
           <a href="#features">機能一覧</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="#apps">アプリ一覧</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+            </div>
+          </div>
           <a href="#specs">動作環境</a>
           <a href="/install/">インストール方法</a>
           <a href="/download/#issues">既知の不具合</a>
@@ -785,6 +801,7 @@
               <p class="note">
                 同梱のスクリーン設定を使用することで電源切断時（エンジン停止時）の自動スリープ時間を3秒に変更できます。
               </p>
+              <p><a class="feature-link" href="/screentweaks/">Motivnavi Screentweaks（スクリーン設定）の紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -824,6 +841,7 @@
                 ご利用にはGoogle SDKのインストールが必要です。Linux
                 Auto初回起動時にインストーラが立ち上がります。
               </p>
+              <p><a class="feature-link" href="/linux-auto/">Linux Autoの紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -840,6 +858,7 @@
               <p>
                 もちろん変換や従来のキーボード入力、英語での入力にも対応しています。
               </p>
+              <p><a class="feature-link" href="/osk/">Fcitx5 Osk Jaの紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -856,6 +875,7 @@
               <p>
                 また、プリインストールされている<strong>Mediablue</strong>を使う事で再生中の楽曲情報を表示できます。
               </p>
+              <p><a class="feature-link" href="/mediablue/">Mediablueの紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -891,6 +911,7 @@
                   >「Motivnavi Updater」</strong
                 >によってワンクリックでアップデートすることができます。
               </p>
+              <p><a class="feature-link" href="/updater/">Motivnavi Updaterの紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -905,6 +926,7 @@
               <p>
                 プリインストールの<strong>「Surface Driver Installer」</strong>を使えば、Surfaceシリーズ向けのドライバー（linux-surface）をワンクリックでインストールできます。
               </p>
+              <p><a class="feature-link" href="/surface/">Surface Driver Installerの紹介ページへ <span aria-hidden="true">→</span></a></p>
             </li>
 
             <li class="feature">
@@ -1029,6 +1051,76 @@
               <p class="note">
                 最初から入っていない理由は、配布用isoファイルの軽量化及びAtom等の最小限のスペックの端末に不要な負荷をかけさせないためです。
               </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- アプリ紹介 -->
+      <section id="apps" class="section apps" aria-labelledby="apps-title">
+        <div class="container">
+          <h2 id="apps-title" class="section-title">
+            <span class="en">Apps</span>アプリ紹介
+          </h2>
+          <p class="apps-lead">
+            Motivnavi OSに入っているオリジナルアプリです。どれもGitHubで公開していて、Ubuntu系列の他のシステムでもご利用いただけます。
+          </p>
+          <ul class="app-grid">
+            <li>
+              <a class="app-card" href="/linux-auto/" style="--card-rgb: 91, 155, 255;">
+                <img src="/icons/linux-auto/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Linux Auto</span>
+                <span class="app-card-desc">LinuxでAndroid Autoを使うためのアプリ。USB・Wi-Fi接続に対応。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/mediablue/" style="--card-rgb: 34, 211, 238;">
+                <img src="/icons/mediablue/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Mediablue</span>
+                <span class="app-card-desc">Bluetoothでつないだスマホの音楽を再生し、曲情報を表示。ハンズフリー通話にも対応。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/updater/" style="--card-rgb: 79, 141, 255;">
+                <img src="/icons/updater/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Motivnavi Updater</span>
+                <span class="app-card-desc">Motivnavi OS独自のアプリを、ワンクリックでアップデート。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/screentweaks/" style="--card-rgb: 60, 200, 168;">
+                <img src="/icons/screentweaks/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Motivnavi Screentweaks</span>
+                <span class="app-card-desc">画面の点灯とスリープの時間を、PCモードとカーナビモードで切り替え。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/osk/" style="--card-rgb: 176, 124, 255;">
+                <img src="/icons/osk/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Fcitx5 Osk Ja</span>
+                <span class="app-card-desc">日本語入力に対応した、JIS配列のタッチスクリーンキーボード。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/surface/" style="--card-rgb: 91, 141, 239;">
+                <img src="/icons/surface/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Surface Driver Installer</span>
+                <span class="app-card-desc">Surface用のドライバー（linux-surface）を、ワンクリックでインストール。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/cast/" style="--card-rgb: 53, 201, 184;">
+                <img src="/icons/cast/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Motivnavi Cast</span>
+                <span class="app-card-desc">YouTubeのキャスト受信と、スマホ画面のミラーリング・タッチ操作。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
             </li>
           </ul>
         </div>

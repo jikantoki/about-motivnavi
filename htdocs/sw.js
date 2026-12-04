@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v51';
+const CACHE_VERSION = 'v52';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -10,9 +10,15 @@ const PRECACHE_URLS = [
   '/faq/',
   '/about/',
   '/install/',
+  '/linux-auto/',
+  '/mediablue/',
+  '/updater/',
+  '/screentweaks/',
+  '/osk/',
+  '/surface/',
   '/cast/',
   '/css/style.css',
-  '/css/cast.css',
+  '/css/apps.css',
   '/js/app.js',
   '/manifest.webmanifest',
   '/images/wallpaper/wallpaper.webp',
@@ -30,6 +36,14 @@ const PRECACHE_URLS = [
   '/icons/icon-maskable-512.png',
   '/icons/apple-touch-icon.png',
   '/icons/enoki-192.png',
+  // アプリ紹介メニューのアイコン
+  '/icons/linux-auto/favicon-64.png',
+  '/icons/mediablue/favicon-64.png',
+  '/icons/updater/favicon-64.png',
+  '/icons/screentweaks/favicon-64.png',
+  '/icons/osk/favicon-64.png',
+  '/icons/surface/favicon-64.png',
+  '/icons/cast/favicon-64.png',
   // 写真は一覧用（800px）のみ事前キャッシュ。拡大用は表示時にキャッシュされます
   '/images/photos/android-auto-800.webp',
   '/images/photos/android-auto-800.jpg',
@@ -61,7 +75,6 @@ const PRECACHE_URLS = [
   '/images/cast/mirror-tab-800.jpg',
   '/icons/cast/favicon.ico',
   '/icons/cast/favicon-32.png',
-  '/icons/cast/favicon-64.png',
   '/icons/cast/icon-192.png',
   '/icons/cast/icon-maskable-192.png',
   '/images/projects/caramel-os-800.webp',

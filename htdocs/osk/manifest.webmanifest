@@ -1,0 +1,39 @@
+{
+  "name": "Fcitx5 Osk Ja",
+  "short_name": "Fcitx5 Osk Ja",
+  "description": "Fcitx5 Osk Jaは、Fcitx 5と連携して動く画面キーボードの日本語環境向け派生版です。JIS配列を内蔵し、タッチだけで日本語を入力できます。Motivnavi OSにプリインストール済み。",
+  "lang": "ja",
+  "id": "/osk/",
+  "start_url": "/osk/",
+  "scope": "/osk/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/osk/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/osk/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/osk/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/osk/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

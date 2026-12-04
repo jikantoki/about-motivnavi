@@ -56,6 +56,27 @@
     updateNavLayout();
   }
 
+  // アプリ紹介のメニュー（ナビゲーション）
+  document.querySelectorAll('.nav-drop').forEach((drop) => {
+    const btn = drop.querySelector('.nav-drop-btn');
+    if (!btn) return;
+    const setOpen = (open) => {
+      drop.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => setOpen(!drop.classList.contains('is-open')));
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drop.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+    drop.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    // 画面の幅が変わってナビの表示が切り替わったら閉じる（スクロールでの高さの変化は無視）
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; setOpen(false); }
+    });
+  });
+
   // 独自機能を1文字ずつ表示 → 1文字ずつ消す（1項目3秒）
   const feature = document.querySelector('.hero-feature');
   const featureText = feature && feature.querySelector('.hero-feature-text');
