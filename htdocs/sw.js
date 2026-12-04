@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v50';
+const CACHE_VERSION = 'v51';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -10,7 +10,9 @@ const PRECACHE_URLS = [
   '/faq/',
   '/about/',
   '/install/',
+  '/cast/',
   '/css/style.css',
+  '/css/cast.css',
   '/js/app.js',
   '/manifest.webmanifest',
   '/images/wallpaper/wallpaper.webp',
@@ -51,6 +53,17 @@ const PRECACHE_URLS = [
   '/images/screenshots/castify-800.jpg',
   '/images/screenshots/screen-tweaks-800.webp',
   '/images/screenshots/screen-tweaks-800.jpg',
+  '/images/screenshots/cast-mirroring-800.webp',
+  '/images/screenshots/cast-mirroring-800.jpg',
+  '/images/cast/cast-tab-800.webp',
+  '/images/cast/cast-tab-800.jpg',
+  '/images/cast/mirror-tab-800.webp',
+  '/images/cast/mirror-tab-800.jpg',
+  '/icons/cast/favicon.ico',
+  '/icons/cast/favicon-32.png',
+  '/icons/cast/favicon-64.png',
+  '/icons/cast/icon-192.png',
+  '/icons/cast/icon-maskable-192.png',
   '/images/projects/caramel-os-800.webp',
   '/images/projects/caramel-os-800.jpg',
 ];

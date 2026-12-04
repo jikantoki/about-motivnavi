@@ -631,6 +631,18 @@ strong { color: #fff; font-weight: 700; }
   vertical-align: 3px;
 }
 
+/* 機能一覧から紹介ページへのリンク */
+.feature .feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-2);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.feature .feature-link:hover { text-decoration: underline; }
+
 /* ===== 動作環境 ===== */
 .specs { padding-top: 24px; }
 

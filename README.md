@@ -33,10 +33,10 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 | ![Motivnavi OSへようこそ](htdocs/images/screenshots/welcome-800.jpg) | ![Linux Auto](htdocs/images/screenshots/linux-auto-800.jpg) |
 | 各機能をワンタップで起動。                                           | USB・Wi-Fiを選んで、ワンクリックでAndroid Autoに接続。      |
 
-| Castify                                               | スクリーン設定                                                     |
-| ----------------------------------------------------- | ------------------------------------------------------------------ |
-| ![Castify](htdocs/images/screenshots/castify-800.jpg) | ![スクリーン設定](htdocs/images/screenshots/screen-tweaks-800.jpg) |
-| インターネットラジオを聴きながらドライブ。            | カーナビモードにすると、エンジンを切ると自動でスリープ。           |
+| Castify                                               | スクリーン設定                                                     | Motivnavi Cast ミラーリング |
+| ----------------------------------------------------- | ------------------------------------------------------------------ | --- |
+| ![Castify](htdocs/images/screenshots/castify-800.jpg) | ![スクリーン設定](htdocs/images/screenshots/screen-tweaks-800.jpg) | ![Motivnavi Castでスマホのゲームをミラーリング](htdocs/images/screenshots/cast-mirroring-800.jpg) |
+| インターネットラジオを聴きながらドライブ。            | カーナビモードにすると、エンジンを切ると自動でスリープ。           | スマホのゲームをミラーリング。もちろんタッチ操作にも対応。 |
 
 ## 主な機能
 
@@ -61,7 +61,7 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 - **KDE Connectでスマホ連携**
   **KDE Connect** を利用することで、まるでWindowsかのようにスマホとMotivnavi OSをリンクすることができます。
 - **Motivnavi Castでスマホ画面ミラーリング**
-  **Motivnavi Cast** を利用することで、スマートフォンの画面ミラーリング及び遠隔操作が可能となります（Android限定、USBデバッグもしくはWi-Fiデバッグ必須）。
+  **Motivnavi Cast** を利用することで、スマートフォンの画面ミラーリング及び遠隔操作が可能となります。もちろんタッチ操作にも対応しています（Android限定、USBデバッグもしくはWi-Fiデバッグ必須）。
 - **Motivnavi CastでYouTube Castを使う**
   YouTube Castクライアントがプリインストールされており、スマホで操作しながら大画面でYouTubeを楽しむことができます。
 - **アイコンの巨大化とウィンドウの自動最大化**
@@ -105,7 +105,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ                   |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム       |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール |
-| [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信 |
+| [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信（紹介ページ：[/cast/](https://motivnavi.enoki.xyz/cast/)） |
 | [About Motivnavi OS](https://github.com/jikantoki/about-motivnavi)            | このWebサイト                                                      |
 
 ## 関連プロジェクト
@@ -163,16 +163,22 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
+    ├── cast/
+    │   ├── index.html       # Motivnavi Cast 紹介ページ（/cast/）。単体でMotivnavi Castのホームページとしても動作
+    │   └── manifest.webmanifest # /cast/ 用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト
     ├── sw.js                # Service Worker（オフライン対応）
     ├── css/style.css
+    ├── css/cast.css         # /cast/ 専用の追加スタイル（ティールのアクセントカラー）
     ├── js/app.js            # SW登録・背景スライド・機能名のタイプ表示・ハンバーガーメニュー・写真の拡大表示
     ├── icons/               # favicon / 192 / 512 / maskable / apple-touch / エノキ電気ロゴ
+    │   └── cast/            # Motivnavi Cast 用のアイコン
     └── images/
         ├── ogp.jpg / ogp.webp # OGP画像（トップページにも表示）
         ├── wallpaper/       # トップの背景スライド（3秒ごとに切り替え）
         ├── photos/          # 取り付けイメージ写真（800px / 1600px）
         ├── screenshots/     # スクリーンショット（800px / 1600px）
+        ├── cast/            # Motivnavi Cast 紹介ページ用の画像・OGP画像
         └── pwa/             # PWA インストール画面用のスクリーンショット
 ```
 
