@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v52';
+const CACHE_VERSION = 'v53';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   '/faq/',
   '/about/',
   '/install/',
+  '/welcome/',
   '/linux-auto/',
   '/mediablue/',
   '/updater/',
@@ -37,6 +38,7 @@ const PRECACHE_URLS = [
   '/icons/apple-touch-icon.png',
   '/icons/enoki-192.png',
   // アプリ紹介メニューのアイコン
+  '/icons/welcome/favicon-64.png',
   '/icons/linux-auto/favicon-64.png',
   '/icons/mediablue/favicon-64.png',
   '/icons/updater/favicon-64.png',

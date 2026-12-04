@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Motivnavi Welcome | Motivnavi OSへようこそ</title>
+    <meta
+      name="description"
+      content="Motivnavi Welcome（Motivnavi OSへようこそ）は、Motivnavi OSのウェルカムアプリです。できることや車への設置方法、よくある質問をまとめて表示し、同梱アプリをワンタップで起動できます。"
+    />
+    <meta name="theme-color" content="#15191d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://motivnavi.enoki.xyz/welcome/" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Motivnavi Welcome" />
+    <meta property="og:title" content="Motivnavi Welcome | Motivnavi OSへようこそ" />
+    <meta
+      property="og:description"
+      content="Motivnavi Welcome（Motivnavi OSへようこそ）は、Motivnavi OSのウェルカムアプリです。できることや車への設置方法、よくある質問をまとめて表示し、同梱アプリをワンタップで起動できます。"
+    />
+    <meta property="og:url" content="https://motivnavi.enoki.xyz/welcome/" />
+    <meta
+      property="og:image"
+      content="https://motivnavi.enoki.xyz/images/welcome/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Motivnavi Welcome" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jikantoki" />
+    <meta name="twitter:title" content="Motivnavi Welcome | Motivnavi OSへようこそ" />
+    <meta
+      name="twitter:description"
+      content="Motivnavi Welcome（Motivnavi OSへようこそ）は、Motivnavi OSのウェルカムアプリです。できることや車への設置方法、よくある質問をまとめて表示し、同梱アプリをワンタップで起動できます。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://motivnavi.enoki.xyz/images/welcome/ogp.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/welcome/manifest.webmanifest" />
+    <link rel="icon" href="/icons/welcome/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/welcome/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/welcome/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Motivnavi Welcome" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/wallpaper/wallpaper.webp"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
+  </head>
+  <body class="theme-app" style="--accent: #5aa9ff; --accent-2: #8fd8ff; --accent-rgb: 90, 169, 255;">
+    <header class="topbar">
+      <a class="brand" href="/welcome/" aria-label="Motivnavi Welcome トップへ">
+        <img src="/icons/welcome/favicon-64.png" alt="" width="28" height="28" />
+        <span>Motivnavi Welcome</span>
+      </a>
+      <nav class="topnav" aria-label="ページ内メニュー">
+        <div class="topnav-links" id="topnavLinks">
+          <a href="#features">特長</a>
+          <a href="#screens">画面</a>
+          <a href="#usage">使い方</a>
+          <a href="#specs">動作環境</a>
+          <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/welcome/" aria-current="page"><img src="/icons/welcome/favicon-64.png" alt="" width="24" height="24" />Motivnavi Welcome</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+            </div>
+          </div>
+          <a href="/">Motivnavi OS</a>
+        </div>
+        <button
+          id="menuBtn"
+          class="menu-btn"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="topnavLinks"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-icon-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <a class="download-btn" href="#download" aria-label="ダウンロード">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+          </svg>
+          <span class="download-label">ダウンロード</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ヒーロー -->
+      <section class="page-hero app-hero" aria-labelledby="page-title">
+        <div class="container">
+          <img
+            class="app-hero-logo"
+            src="/icons/welcome/icon-maskable-192.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <p class="eyebrow">Welcome to Motivnavi OS</p>
+          <h1 id="page-title"><span class="en">Motivnavi Welcome</span></h1>
+          <p class="hero-lead">
+            Motivnavi OSの使い方も、アプリの起動も。<br />
+            はじめてでも迷わない、Motivnavi OSの入口です。
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" />
+              </svg>
+              ダウンロード
+            </a>
+            <a
+              class="hero-cta"
+              href="https://github.com/jikantoki/motivnavi-welcome"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+          <ul class="app-tags" aria-label="対応環境">
+            <li>Motivnavi OSにプリインストール</li>
+            <li>Ubuntu系列のシステムでも利用可能</li>
+            <li>無料・オープンソース</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 概要 -->
+      <section class="section app-intro" aria-label="Motivnavi Welcomeとは">
+        <div class="container">
+          <div class="about-body">
+            <img
+              class="about-logo"
+              src="/icons/welcome/icon-192.png"
+              alt="Motivnavi Welcome のアイコン"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div>
+              <p>
+                <strong>Motivnavi Welcome</strong>（Motivnavi OSへようこそ）は、Motivnavi OSのウェルカムアプリです。Motivnavi OSで何ができるか、タブレットを車にどう取り付けるか、困ったときの答えなどをまとめて表示し、Android AutoやBluetoothオーディオなどの同梱アプリをワンタップで起動できます。
+              </p>
+              <p>
+                Motivnavi OSには最初から入っています。GitHubからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます（各ボタンからアプリを起動するには、それぞれのアプリのインストールが必要です）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特長 -->
+      <section
+        id="features"
+        class="section features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <h2 id="features-title" class="section-title">
+            <span class="en">Features</span>特長
+          </h2>
+
+          <ul class="feature-grid">
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </div>
+              <h3>同梱アプリをワンタップで起動</h3>
+              <p>
+                <a href="/linux-auto/">Linux Auto</a>・<a href="/mediablue/">Mediablue</a>・Castify・<a href="/cast/">Motivnavi Cast</a>・<a href="/screentweaks/">スクリーン設定</a>・<a href="/surface/">Surface Driver Installer</a>・<a href="/updater/">Motivnavi Updater</a>を、大きなボタンからすぐに起動できます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="14" rx="2" /><path d="M6 9h6M6 13h9M16 9h2" /><path d="M8 21h8" />
+                </svg>
+              </div>
+              <h3>Motivnavi OSでできることがわかる</h3>
+              <p>
+                主な機能や車で使うための工夫、同梱アプリ、動作環境を1つのページにまとめています。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 17h14v-4.5l-2-5.5H7l-2 5.5V17z" /><path d="M5 12.5h14" /><circle cx="8" cy="15" r=".6" /><circle cx="16" cy="15" r=".6" /><path d="M6.5 17v2M17.5 17v2" />
+                </svg>
+              </div>
+              <h3>車への設置方法</h3>
+              <p>
+                設置場所やハザードボタンへの注意、電源や音声のつなぎ方など、タブレットを車に取り付けるときのポイントを写真付きで紹介します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" />
+                </svg>
+              </div>
+              <h3>よくある質問と既知の不具合</h3>
+              <p>
+                困ったときの答えと、今わかっている不具合を、アプリの中で確認できます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10" /><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11" /><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L4.6 15.4a1.5 1.5 0 0 1 2.3-1.9L9 15.5" />
+                </svg>
+              </div>
+              <h3>タッチで押しやすい大きなボタン</h3>
+              <p>
+                さっと押せるよう、大きなタイル状のボタンにしています。「もどる」ボタンやEscキーで、ホームに戻れます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <h3>どの画面でも同じレイアウト</h3>
+              <p>
+                OSの拡大率が125%・150%・200%などの端末でも、100%の端末と同じレイアウトで表示します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" /><path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>安全な作り</h3>
+              <p>
+                起動できるのは、あらかじめ登録されたアプリだけです。同じボタンを続けて押しても、二重には起動しません。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 0 1-15.5 6.2" /><path d="M3 12a9 9 0 0 1 15.5-6.2" /><path d="M18.5 2.5v3.3h-3.3M5.5 21.5v-3.3h3.3" /><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5" />
+                </svg>
+              </div>
+              <h3>アップデートもかんたん</h3>
+              <p>
+                <a href="/updater/">Motivnavi Updater</a>から、ほかの同梱アプリと一緒にアップデートできます。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 画面 -->
+      <section
+        id="screens"
+        class="section screenshots"
+        aria-labelledby="screens-title"
+      >
+        <div class="container">
+          <h2 id="screens-title" class="section-title">
+            <span class="en">Screenshots</span>画面
+          </h2>
+          <div class="app-shots app-shots--single">
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/screenshots/welcome.jpg"
+                data-full="/images/screenshots/welcome.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/screenshots/welcome-800.webp  800w,
+                      /images/screenshots/welcome.webp     1600w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                  />
+                  <img
+                    src="/images/screenshots/welcome-800.jpg"
+                    srcset="
+                      /images/screenshots/welcome-800.jpg  800w,
+                      /images/screenshots/welcome.jpg     1600w
+                    "
+                    sizes="(max-width: 860px) 100vw, 860px"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt="「Motivnavi OSへようこそ」アプリで、各機能へのショートカットがカード状に並んでいる画面"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                「Motivnavi OSへようこそ」から、Android AutoやBluetooth、ラジオなどの機能をワンタップで起動。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 使い方 -->
+      <section id="usage" class="section howto" aria-labelledby="usage-title">
+        <div class="container">
+          <h2 id="usage-title" class="section-title">
+            <span class="en">How to Use</span>使い方
+          </h2>
+
+          <h3 class="howto-phase"><span class="en">Start</span>使ってみる</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>起動する</h3>
+              <p>アプリメニューの「Motivnavi OSへようこそ」から起動します。</p>
+            </li>
+            <li class="howto-step">
+              <h3>見たいページや使いたい機能を選ぶ</h3>
+              <p>「Motivnavi OSで何ができる？」などのページを見るボタンと、アプリを起動するボタンが並んでいます。</p>
+            </li>
+            <li class="howto-step">
+              <h3>ホームにもどる</h3>
+              <p>ページを見ているときは、左上の「もどる」ボタンかEscキーでホームに戻れます。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ダウンロード -->
+      <section
+        id="download"
+        class="section app-download"
+        aria-labelledby="download-title"
+      >
+        <div class="container">
+          <h2 id="download-title" class="section-title">
+            <span class="en">Download</span>ダウンロード
+          </h2>
+
+          <div class="app-dl-grid">
+            <div class="spec-card">
+              <p class="app-dl-label">Motivnavi OSをお使いの方</p>
+              <h3>プリインストール済みです</h3>
+              <p>
+                Motivnavi OSには最初から入っています。アプリメニューの「Motivnavi OSへようこそ」から起動してください。
+              </p>
+              <a class="card-link" href="/">Motivnavi OSについて <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
+              <h3>GitHubからダウンロード</h3>
+              <p>
+                GitHubのリンクからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。端末で次のコマンドを実行すると、debパッケージを作ってインストールします。
+              </p>
+<pre class="code-block"><code>git clone https://github.com/jikantoki/motivnavi-welcome.git
+cd motivnavi-welcome
+./build-deb.sh
+sudo apt install ./dist/motivnavi.deb</code></pre>
+              <p class="spec-remark">
+                画面の表示にはGTKとWebKitGTKを使います（必要なパッケージはaptが自動で入れます）。ホームページなどを開くボタンにはChromiumを使います。
+              </p>
+              <a
+                class="dl-btn"
+                href="https://github.com/jikantoki/motivnavi-welcome"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                GitHubで見る
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-versions">
+            <h3>コマンドで操作する</h3>
+            <dl class="dl-meta">
+              <dt><code>motivnavi</code></dt>
+              <dd>起動する</dd>
+              <dt><code>MOTIVNAVI_ZOOM=0.8 motivnavi</code></dt>
+              <dd>表示の倍率を指定して起動する</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 動作環境 -->
+      <section id="specs" class="section specs" aria-labelledby="specs-title">
+        <div class="container">
+          <h2 id="specs-title" class="section-title">
+            <span class="en">Requirements</span>動作環境
+          </h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table app-spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">OS</th>
+                  <td>Motivnavi OS、Kubuntu / UbuntuなどUbuntu系列のシステム</td>
+                </tr>
+                <tr>
+                  <th scope="row">必要なもの</th>
+                  <td>Python 3、GTK 3、WebKitGTK（4.1 / 4.0 / 6.0）<small>debのインストール時にaptが自動で入れます</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">あると便利</th>
+                  <td>Chromium、Noto CJKフォント<small>Chromiumは、ホームページなどを開くボタンで使います</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- リポジトリ -->
+      <section id="repo" class="section repos" aria-labelledby="repo-title">
+        <div class="container">
+          <h2 id="repo-title" class="section-title">
+            <span class="en">Repository</span>リポジトリ
+          </h2>
+          <ul class="repo-grid">
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/motivnavi-welcome"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">Motivnavi Welcome</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">Motivnavi OSの全てがわかるスタートアプリ</span>
+                <span class="repo-path">github.com/jikantoki/motivnavi-welcome</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi OS</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">中古の2 in 1タブレットをカーナビに生まれ変わらせるLinux派生OS。Motivnavi Welcomeがプリインストールされています。</span>
+                <span class="repo-path">motivnavi.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a class="repo-card" href="/about/">
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/enoki-192.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">製作者</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">エノキ電気（ENOKI ELECTRONICS）。不具合やご質問などがあれば、お気軽にご連絡ください。</span>
+                <span class="repo-path">motivnavi.enoki.xyz/about/</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="container">
+        <img src="/icons/welcome/favicon-64.png" alt="" width="24" height="24" />
+        <p>
+          Motivnavi Welcome &copy; <span id="year">2026</span> エノキ電気 ・
+          <a href="/">Motivnavi OS</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

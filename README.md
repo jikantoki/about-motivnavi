@@ -100,7 +100,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Motivnavi Plymouth](https://github.com/jikantoki/motivnavi-plymouth)         | Motivnavi OSの起動画面                                             |
 | [Motivnavi Splash](https://github.com/jikantoki/motivnavi-splash) | Motivnavi OSのログイン後のローディング画面 |
 | [Motivnavi Penguins Eggs](https://github.com/jikantoki/motivnavi-penguins-eggs-d) | Motivnavi OSのインストール画面及びインストール用スクリプト |
-| [Welcome to Motivnavi](https://github.com/jikantoki/motivnavi-welcome)        | Motivnavi OSの全てがわかるスタートアプリ                           |
+| [Welcome to Motivnavi](https://github.com/jikantoki/motivnavi-welcome)        | Motivnavi OSの全てがわかるスタートアプリ（紹介ページ：[/welcome/](https://motivnavi.enoki.xyz/welcome/)） |
 | [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター（紹介ページ：[/updater/](https://motivnavi.enoki.xyz/updater/)） |
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ（紹介ページ：[/screentweaks/](https://motivnavi.enoki.xyz/screentweaks/)） |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
@@ -163,7 +163,7 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
-    ├── cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/
+    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/
     │   ├── index.html       # アプリ紹介ページ（/cast/ など）。それぞれ単体でアプリのホームページとしても動作
     │   └── manifest.webmanifest # 各アプリ紹介ページ用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト

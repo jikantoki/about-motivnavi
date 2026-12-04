@@ -1,0 +1,39 @@
+{
+  "name": "Motivnavi Welcome",
+  "short_name": "Motivnavi Welcome",
+  "description": "Motivnavi Welcome（Motivnavi OSへようこそ）は、Motivnavi OSのウェルカムアプリです。できることや車への設置方法、よくある質問をまとめて表示し、同梱アプリをワンタップで起動できます。",
+  "lang": "ja",
+  "id": "/welcome/",
+  "start_url": "/welcome/",
+  "scope": "/welcome/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/welcome/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/welcome/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/welcome/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/welcome/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
