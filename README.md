@@ -54,6 +54,10 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
   AzuraCast規格に対応したインターネットラジオプレイヤー **Castify** を同梱しています。
 - **アップデーターによる簡単アップデート**
   Motivnavi OS独自のアプリは、**Motivnavi Updater** によってワンクリックでアップデートすることができます。
+- **オービス・取締りスポット警報**
+  プリインストールの **レー探（Linux Radar）** が裏で見張り、オービスや信号無視・一時停止などの取締りスポットに近づくと音と画面でお知らせします。登録しているスポットは Web 版の取締スポット一覧（<https://speed.enoki.xyz>）でも確かめられます。
+- **スマホのGPSを自動で転送**
+  Androidアプリ **Motivnavi Link** を入れたスマホとBluetoothでつながると、スマホの位置（GPS）が自動でMotivnavi OSに届きます。GPSの無いタブレットでもレー探が使えます。
 - **Surface用ドライバーのワンクリックインストール**
   プリインストールの **Surface Driver Installer** を使えば、Surfaceシリーズ向けのドライバー（linux-surface）をワンクリックでインストールできます。
 - **KDEデスクトップを採用**
@@ -106,6 +110,8 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール（紹介ページ：[/surface/](https://motivnavi.enoki.xyz/surface/)） |
 | [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信（紹介ページ：[/cast/](https://motivnavi.enoki.xyz/cast/)） |
+| [Linux Radar（レー探）](https://github.com/jikantoki/linux-radar) | オービス・取締りスポットの警報アプリ（紹介ページ：[/radar/](https://motivnavi.enoki.xyz/radar/)、Web版の取締スポット一覧：<https://speed.enoki.xyz>） |
+| [Motivnavi Link](https://github.com/jikantoki/motivnavi-link) | スマホのGPSをBluetoothでMotivnavi OSに自動で転送するAndroidアプリ（紹介ページ：[/link/](https://motivnavi.enoki.xyz/link/)） |
 | [About Motivnavi OS](https://github.com/jikantoki/about-motivnavi)            | このWebサイト                                                      |
 
 ## 関連プロジェクト
@@ -163,7 +169,7 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
-    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/
+    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/ radar/ link/
     │   ├── index.html       # アプリ紹介ページ（/cast/ など）。それぞれ単体でアプリのホームページとしても動作
     │   └── manifest.webmanifest # 各アプリ紹介ページ用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト

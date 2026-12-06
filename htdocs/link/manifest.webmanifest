@@ -1,0 +1,22 @@
+{
+  "name": "Motivnavi Link",
+  "short_name": "Motivnavi Link",
+  "description": "スマホのGPSをMotivnavi OSに自動で転送するAndroidアプリ「Motivnavi Link」の紹介ページ",
+  "lang": "ja",
+  "id": "/link/",
+  "start_url": "/link/",
+  "scope": "/link/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    { "src": "/icons/link/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/link/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/link/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/link/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/radar/status-nogps.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Motivnavi Linkの入手用QRコード（レー探の画面）" }
+  ]
+}

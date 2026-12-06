@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v53';
+const CACHE_VERSION = 'v54';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -18,6 +18,8 @@ const PRECACHE_URLS = [
   '/osk/',
   '/surface/',
   '/cast/',
+  '/radar/',
+  '/link/',
   '/css/style.css',
   '/css/apps.css',
   '/js/app.js',
@@ -46,6 +48,8 @@ const PRECACHE_URLS = [
   '/icons/osk/favicon-64.png',
   '/icons/surface/favicon-64.png',
   '/icons/cast/favicon-64.png',
+  '/icons/radar/favicon-64.png',
+  '/icons/link/favicon-64.png',
   // 写真は一覧用（800px）のみ事前キャッシュ。拡大用は表示時にキャッシュされます
   '/images/photos/android-auto-800.webp',
   '/images/photos/android-auto-800.jpg',

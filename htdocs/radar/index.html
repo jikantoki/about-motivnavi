@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>レー探（Linux Radar）| オービス・取締りスポット警報</title>
+    <meta
+      name="description"
+      content="レー探は、オービスや信号無視・一時停止などの取締りスポットに近づくと、音と画面でお知らせするLinux向けのアプリです。Motivnavi OSに同梱。Ubuntu系列の他のシステムでもご利用いただけます。"
+    />
+    <meta name="theme-color" content="#15191d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://motivnavi.enoki.xyz/radar/" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="レー探（Linux Radar）" />
+    <meta property="og:title" content="レー探（Linux Radar）| オービス・取締りスポット警報" />
+    <meta
+      property="og:description"
+      content="オービスに近づくと音と画面でお知らせ。信号無視・一時停止などの取締りスポットにも対応。Motivnavi OS・Ubuntu系列のシステムで使えます。"
+    />
+    <meta property="og:url" content="https://motivnavi.enoki.xyz/radar/" />
+    <meta
+      property="og:image"
+      content="https://motivnavi.enoki.xyz/images/radar/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="レー探（Linux Radar）" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jikantoki" />
+    <meta name="twitter:title" content="レー探（Linux Radar）| オービス・取締りスポット警報" />
+    <meta
+      name="twitter:description"
+      content="オービスに近づくと音と画面でお知らせ。信号無視・一時停止などの取締りスポットにも対応。Motivnavi OS・Ubuntu系列のシステムで使えます。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://motivnavi.enoki.xyz/images/radar/ogp.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/radar/manifest.webmanifest" />
+    <link rel="icon" href="/icons/radar/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/radar/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/radar/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="レー探" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/images/radar/alert.webp"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
+  </head>
+  <body class="theme-app" style="--accent: #ff4d55; --accent-2: #ff9aa0; --accent-rgb: 255, 77, 85;">
+    <header class="topbar">
+      <a class="brand" href="/radar/" aria-label="レー探（Linux Radar） トップへ">
+        <img src="/icons/radar/favicon-64.png" alt="" width="28" height="28" />
+        <span>レー探（Linux Radar）</span>
+      </a>
+      <nav class="topnav" aria-label="ページ内メニュー">
+        <div class="topnav-links" id="topnavLinks">
+          <a href="#features">特長</a>
+          <a href="#screens">画面</a>
+          <a href="#usage">使い方</a>
+          <a href="#specs">動作環境</a>
+          <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/welcome/"><img src="/icons/welcome/favicon-64.png" alt="" width="24" height="24" />Motivnavi Welcome</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+              <a href="/radar/" aria-current="page"><img src="/icons/radar/favicon-64.png" alt="" width="24" height="24" />レー探（Linux Radar）</a>
+              <a href="/link/"><img src="/icons/link/favicon-64.png" alt="" width="24" height="24" />Motivnavi Link</a>
+            </div>
+          </div>
+          <a href="/">Motivnavi OS</a>
+        </div>
+        <button
+          id="menuBtn"
+          class="menu-btn"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="topnavLinks"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-icon-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <a class="download-btn" href="#download" aria-label="ダウンロード">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+          <span class="download-label">ダウンロード</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ヒーロー -->
+      <section class="page-hero app-hero" aria-labelledby="page-title" style="background-image: url('/images/radar/alert.jpg'); background-image: image-set(url('/images/radar/alert.webp') type('image/webp'), url('/images/radar/alert.jpg') type('image/jpeg'));">
+        <div class="container">
+          <img
+            class="app-hero-logo"
+            src="/icons/radar/icon-maskable-192.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <p class="eyebrow">Speed Camera Alert</p>
+          <h1 id="page-title"><span>レー探</span> <span class="en">Linux Radar</span></h1>
+          <p class="hero-lead">
+            オービスに近づいたら、音と画面でお知らせ。<br />
+            アプリを閉じていても、裏でずっと見張ります。
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+              ダウンロード
+            </a>
+            <a
+              class="hero-cta"
+              href="https://github.com/jikantoki/linux-radar"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+              GitHub
+            </a>
+          </div>
+          <ul class="app-tags" aria-label="対応環境">
+            <li>Motivnavi OSに同梱</li>
+            <li>Ubuntu系列のシステムでも利用可能</li>
+            <li>無料・オープンソース</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 概要 -->
+      <section class="section app-intro" aria-label="レー探（Linux Radar）とは">
+        <div class="container">
+          <div class="about-body">
+            <img
+              class="about-logo"
+              src="/icons/radar/icon-192.png"
+              alt="レー探（Linux Radar） のアイコン"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div>
+              <p>
+                <strong>レー探</strong>（Linux Radar）は、<strong>オービス（自動速度取締機）や取締りスポットに近づくと、音と画面でお知らせする</strong>アプリです。信号無視・一時停止などの、速度に関係ない取締りにも対応しています。
+              </p>
+              <p>
+                中古タブレットをカーナビに生まれ変わらせる<a href="/">Motivnavi OS</a>のために作られ、Motivnavi OSに同梱しています。GPSは、USBのGPS受信機のほか、Androidスマホのアプリ<a href="/link/">Motivnavi Link</a>からBluetoothで受け取れます。GitHubからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。
+              </p>
+              <p>
+                登録しているオービスと取締りスポットは、Web版の<a href="https://speed.enoki.xyz" target="_blank" rel="noopener">取締スポット一覧（speed.enoki.xyz）</a>から、スマホやパソコンのブラウザーでも地図で確かめられます。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特長 -->
+      <section
+        id="features"
+        class="section features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <h2 id="features-title" class="section-title">
+            <span class="en">Features</span>特長
+          </h2>
+
+          <ul class="feature-grid">
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" />
+                </svg>
+              </div>
+              <h3>アプリを閉じても、裏でずっと見張る</h3>
+              <p>
+                ログインと同時に裏で起動し、ウィンドウを閉じても見張りを続けます。
+              </p>
+              <p>
+                <strong>Android Auto</strong>などを全画面で使っていても、警告はその上に表示します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+              </div>
+              <h3>1km・500m・200m・通過時にお知らせ</h3>
+              <p>
+                オービスの<strong>1.5km手前から判定</strong>を始め、1km・500m・200m・通過時に、警告音と残り距離の読み上げでお知らせします。
+              </p>
+              <p>
+                画面には残り距離と、GPSから求めた<strong>今の速度</strong>・制限速度を大きく表示。距離ごとにオン・オフできます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" />
+                </svg>
+              </div>
+              <h3>誤報を減らす判定</h3>
+              <p>
+                進行方向の前にあり、実際に近づいているものだけを対象にするので、反対車線や横道のオービスでの誤報を減らせます。
+              </p>
+              <p>
+                取り締まる向きが分かっているオービスは、向きが合うときだけ鳴らします。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="8" y="2" width="8" height="20" rx="3" /><circle cx="12" cy="7" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="17" r="1.6" />
+                </svg>
+              </div>
+              <h3>信号無視・一時停止などの取締りにも</h3>
+              <p>
+                <strong>信号無視・歩行者妨害・一時停止・通行禁止</strong>の取締りスポットは、200m手前で1回だけお知らせします。
+              </p>
+              <p>
+                種類ごとに「警報」「表示のみ」「オフ」を選べます。地図では信号機・横断歩道・止まれの絵で表示します。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" /><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+                </svg>
+              </div>
+              <h3>オービス情報は最初から入っている</h3>
+              <p>
+                OpenStreetMapの固定オービスと、独自に調べた取締りスポットを同梱しているので、インストールしてすぐに使えます。
+              </p>
+              <p>
+                アップデートで新しい情報が入っても、自分で追加・編集・削除した内容はそのまま残ります。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z" /><path d="M9 4v14M15 6v14" />
+                </svg>
+              </div>
+              <h3>地図で確認・編集</h3>
+              <p>
+                地図画面で、オービスの位置・向き・制限速度と現在地を確認できます。
+              </p>
+              <p>
+                ［編集］から、地図上でオービスの追加・移動・削除が可能。JSON・CSVでのインポート・エクスポートにも対応しています。
+              </p>
+              <p>
+                同じデータは、Web版の<a href="https://speed.enoki.xyz" target="_blank" rel="noopener">取締スポット一覧</a>でも見られます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="7" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                </svg>
+              </div>
+              <h3>GPSはUSBでも、スマホでも</h3>
+              <p>
+                USBのGPS受信機（gpsd）を挿すだけで使えます。
+              </p>
+              <p>
+                GPSの無いタブレットでも、Androidスマホに<a href="/link/">Motivnavi Link</a>を入れれば、Bluetoothでつながるたびに自動でスマホの位置を受け取れます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+                </svg>
+              </div>
+              <h3>警告音は自由に</h3>
+              <p>
+                最初に鳴らす警告音は、好きなmp3に変更できます。
+              </p>
+              <p>
+                音量は<strong>最大200%</strong>まで上げられるので、走行中でも聞き逃しにくくなっています。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 画面 -->
+      <section
+        id="screens"
+        class="section screenshots"
+        aria-labelledby="screens-title"
+      >
+        <div class="container">
+          <h2 id="screens-title" class="section-title">
+            <span class="en">Screenshots</span>画面
+          </h2>
+          <div class="app-shots">
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/radar/alert.jpg"
+                data-full="/images/radar/alert.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/radar/alert-800.webp  800w,
+                      /images/radar/alert.webp     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                  />
+                  <img
+                    src="/images/radar/alert-800.jpg"
+                    srcset="
+                      /images/radar/alert-800.jpg  800w,
+                      /images/radar/alert.jpg     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="地図の上に、オレンジ色の「オービス 500m先」の警告と、今の速度62km/h・制限50km/hが大きく表示されている画面"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                オービスに近づくと、全画面のアプリの上に残り距離と今の速度を表示。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/radar/alert-rule.jpg"
+                data-full="/images/radar/alert-rule.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/radar/alert-rule-800.webp  800w,
+                      /images/radar/alert-rule.webp     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                  />
+                  <img
+                    src="/images/radar/alert-rule-800.jpg"
+                    srcset="
+                      /images/radar/alert-rule-800.jpg  800w,
+                      /images/radar/alert-rule.jpg     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="地図の上に、青色の「信号無視取締に注意」の警告が表示されている画面"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                信号無視・一時停止などの取締りは、青い表示で200m手前にお知らせ。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/radar/map.jpg"
+                data-full="/images/radar/map.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/radar/map-800.webp  800w,
+                      /images/radar/map.webp     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                  />
+                  <img
+                    src="/images/radar/map-800.jpg"
+                    srcset="
+                      /images/radar/map-800.jpg  800w,
+                      /images/radar/map.jpg     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="レー探の地図画面。東京・築地付近の地図に、オービスや信号機の絵の取締りスポットと現在地が表示されている"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                地図画面。オービスと取締りスポット、現在地を確認できます。［編集］から追加・移動・削除も。
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/radar/settings.jpg"
+                data-full="/images/radar/settings.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/radar/settings-800.webp  800w,
+                      /images/radar/settings.webp     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                  />
+                  <img
+                    src="/images/radar/settings-800.jpg"
+                    srcset="
+                      /images/radar/settings-800.jpg  800w,
+                      /images/radar/settings.jpg     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="レー探の設定画面。警告する距離のチェックボックスと、速度に関係ない取締りの種類ごとの警報・表示のみ・オフのボタンが並んでいる"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                設定画面。距離ごとのオン・オフや、取締りの種類ごとの警報の出し方を選べます。
+              </figcaption>
+            </figure>
+          </div>
+          <p class="spec-remark">地図の画像：© OpenStreetMap contributors</p>
+        </div>
+      </section>
+
+      <!-- 使い方 -->
+      <section id="usage" class="section howto" aria-labelledby="usage-title">
+        <div class="container">
+          <h2 id="usage-title" class="section-title">
+            <span class="en">How to Use</span>使い方
+          </h2>
+
+          <h3 class="howto-phase"><span class="en">GPS</span>GPSをつなぐ</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>USBのGPS受信機を使う場合</h3>
+              <p>USBのGPS受信機を挿すだけで、自動で使います（gpsdが必要です）。</p>
+            </li>
+            <li class="howto-step">
+              <h3>Androidスマホを使う場合</h3>
+              <p>スマホに<a href="/link/">Motivnavi Link</a>を入れます。GPSがつながっていないときは、レー探の「状態」画面に入手用のQRコードが出ます。</p>
+            </li>
+            <li class="howto-step">
+              <h3>レー探の「スマホ連携」でペアリング</h3>
+              <p>［Bluetoothを準備する］を押してから［スマホとペアリングする］を押し、スマホのBluetooth設定でこの端末を選びます。</p>
+              <p>スマホのMotivnavi Linkで「接続先を選ぶ」からこの端末を選べば、以後はBluetoothでつながるたびに自動で位置が届きます。</p>
+            </li>
+          </ol>
+
+          <h3 class="howto-phase"><span class="en">Drive</span>走り出す</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>そのまま走るだけ</h3>
+              <p>レー探は裏で見張っているので、操作は不要です。オービスや取締りスポットに近づくと、音と画面でお知らせします。</p>
+            </li>
+            <li class="howto-step">
+              <h3>好みに合わせて設定</h3>
+              <p>「設定」画面で、警告する距離、速度に関係ない取締りの種類ごとの警報の出し方、警告音、音量（最大200%）を変えられます。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ダウンロード -->
+      <section
+        id="download"
+        class="section app-download"
+        aria-labelledby="download-title"
+      >
+        <div class="container">
+          <h2 id="download-title" class="section-title">
+            <span class="en">Download</span>ダウンロード
+          </h2>
+
+          <div class="app-dl-grid">
+            <div class="spec-card">
+              <p class="app-dl-label">Motivnavi OSをお使いの方</p>
+              <h3>同梱済みです</h3>
+              <p>
+                Motivnavi OSにはレー探が入っていて、ログインすると自動で見張りを始めます。画面はアプリメニューの「レー探」から開けます。
+              </p>
+              <a class="card-link" href="/">Motivnavi OSについて <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Ubuntu系列の他のシステムをお使いの方</p>
+              <h3>GitHubからダウンロード</h3>
+              <p>
+                GitHubのリンクからダウンロードすれば、Ubuntu系列の他のシステムでもご利用いただけます。端末で次のコマンドを実行すると、debパッケージを作ってインストールします。
+              </p>
+<pre class="code-block"><code>git clone https://github.com/jikantoki/linux-radar.git
+cd linux-radar
+./build.sh
+sudo apt install ./dist/linux-radar.deb</code></pre>
+              <p class="spec-remark">
+                インストールが終わると、ログイン中のユーザーの画面ですぐに見張りを始めます。動作に必要なパッケージは、debのインストール時にaptが自動で入れます。
+              </p>
+              <a
+                class="dl-btn"
+                href="https://github.com/jikantoki/linux-radar"
+                target="_blank"
+                rel="noopener"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+                GitHubで見る
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-versions">
+            <h3>コマンドで操作する</h3>
+            <dl class="dl-meta">
+              <dt><code>linux-radar</code></dt>
+              <dd>画面を開く（動いていなければ見張りも始める）</dd>
+              <dt><code>linux-radar --background</code></dt>
+              <dd>画面を開かずに見張りだけ始める</dd>
+              <dt><code>linux-radar --quit</code></dt>
+              <dd>見張りを終了</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 動作環境 -->
+      <section id="specs" class="section specs" aria-labelledby="specs-title">
+        <div class="container">
+          <h2 id="specs-title" class="section-title">
+            <span class="en">Requirements</span>動作環境
+          </h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table app-spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">OS</th>
+                  <td>Motivnavi OS、Kubuntu / Ubuntu などUbuntu系列のシステム<small>debパッケージで配布しています</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">GPS</th>
+                  <td>USBのGPS受信機（gpsd）、またはAndroidスマホ＋<a href="/link/">Motivnavi Link</a>（Bluetooth）</td>
+                </tr>
+                <tr>
+                  <th scope="row">音の再生</th>
+                  <td>Qt Multimedia、またはmpv<small>100%を超える音量で鳴らすにはmpvが必要です（debの推奨パッケージに含まれます）</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">データ</th>
+                  <td>オービスの位置の一部：© OpenStreetMap contributors（ODbL）<small>そのほかの取締りスポットは独自に調べたものです</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-card howto-warn app-warn">
+            <h2>ご注意</h2>
+            <p>登録されていないオービスや、撤去済みのものが含まれることがあります。移動式の取締りや、その日だけの取締りは含まれません。</p>
+            <p>警告はあくまで補助です。制限速度と交通ルールを守って、安全運転してください。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- リポジトリ -->
+      <section id="repo" class="section repos" aria-labelledby="repo-title">
+        <div class="container">
+          <h2 id="repo-title" class="section-title">
+            <span class="en">Repository</span>リポジトリ
+          </h2>
+          <ul class="repo-grid">
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/linux-radar"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">レー探（Linux Radar）</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">オービス・取締りスポットの警報アプリ</span>
+                <span class="repo-path">github.com/jikantoki/linux-radar</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="https://speed.enoki.xyz"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/radar/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">取締スポット一覧（Web版）</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">レー探に登録しているオービスと取締りスポットを、ブラウザーの地図で確かめられます。</span>
+                <span class="repo-path">speed.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/link/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/link/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi Link</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">スマホのGPSを、Bluetoothで自動でMotivnavi OSに転送するAndroidアプリ</span>
+                <span class="repo-path">motivnavi.enoki.xyz/link/</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi OS</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">中古の2 in 1タブレットをカーナビに生まれ変わらせるLinux派生OS。レー探が同梱されています。</span>
+                <span class="repo-path">motivnavi.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/about/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/enoki-192.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">製作者</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">エノキ電気（ENOKI ELECTRONICS）。不具合やご質問などがあれば、お気軽にご連絡ください。</span>
+                <span class="repo-path">motivnavi.enoki.xyz/about/</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="container">
+        <img src="/icons/radar/favicon-64.png" alt="" width="24" height="24" />
+        <p>
+          レー探（Linux Radar） &copy; <span id="year">2026</span> エノキ電気 ・
+          <a href="/">Motivnavi OS</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

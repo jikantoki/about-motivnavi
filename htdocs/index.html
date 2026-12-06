@@ -98,6 +98,8 @@
               <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
               <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
               <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+              <a href="/radar/"><img src="/icons/radar/favicon-64.png" alt="" width="24" height="24" />レー探（Linux Radar）</a>
+              <a href="/link/"><img src="/icons/link/favicon-64.png" alt="" width="24" height="24" />Motivnavi Link</a>
             </div>
           </div>
           <a href="#specs">動作環境</a>
@@ -143,11 +145,11 @@
           <h1 id="hero-title">Motivnavi OS</h1>
           <p
             class="hero-feature"
-            data-features="日本語タッチ入力|Android Auto|Bluetooth Audio|Castifyでラジオ視聴"
+            data-features="日本語タッチ入力|Android Auto|Bluetooth Audio|Castifyでラジオ視聴|YouTube Cast|スマホ画面ミラーリング|オービス警報|LinkでスマホのGPSを転送"
           >
             <span class="sr-only">
               独自機能：日本語タッチ入力、Android Auto、Bluetooth
-              Audio、Castifyでラジオ視聴
+              Audio、Castifyでラジオ視聴、YouTube Cast、スマホ画面ミラーリング、オービス警報、LinkでスマホのGPSを転送
             </span>
             <span class="hero-feature-anim" aria-hidden="true">
               <span class="hero-feature-plus">+</span>
@@ -1006,6 +1008,47 @@
             <li class="feature">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                </svg>
+              </div>
+              <h3>レー探でオービス警報</h3>
+              <p>
+                同梱の<strong>「レー探」</strong
+                >が裏で見張り、オービスや取締りスポットに近づくと、1km・500m・200m・通過時に音と画面でお知らせします。Android Autoを全画面で使っていても、警告はその上に表示されます。
+              </p>
+              <p>
+                信号無視・一時停止などの、速度に関係ない取締りスポットにも対応。登録しているスポットは<a href="https://speed.enoki.xyz" target="_blank" rel="noopener">Web版の取締スポット一覧</a>でも確かめられます。
+              </p>
+              <p class="note">
+                GPSが必要です。USBのGPS受信機か、Motivnavi Linkを入れたAndroidスマホをご用意ください。
+              </p>
+              <p><a class="feature-link" href="/radar/">レー探の紹介ページへ <span aria-hidden="true">→</span></a></p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <path d="M11 18.5h2" />
+                  <path d="M9.5 8.5a3.5 3.5 0 0 1 5 0M8 6.5a5.8 5.8 0 0 1 8 0" />
+                  <circle cx="12" cy="11" r="1" />
+                </svg>
+              </div>
+              <h3>Motivnavi LinkでスマホのGPSを転送</h3>
+              <p>
+                Androidアプリ<strong>「Motivnavi Link」</strong
+                >を入れたスマホとBluetoothでつながると、スマホの位置（GPS）が自動でMotivnavi OSに届きます。
+              </p>
+              <p>
+                GPSの無いタブレットでも、乗り込むだけでレー探などのアプリが現在地を使えるようになります。位置情報はタブレットにだけ送り、インターネットには送信しません。
+              </p>
+              <p><a class="feature-link" href="/link/">Motivnavi Linkの紹介ページへ <span aria-hidden="true">→</span></a></p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
                   <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
                 </svg>
               </div>
@@ -1064,7 +1107,7 @@
             <span class="en">Apps</span>アプリ紹介
           </h2>
           <p class="apps-lead">
-            Motivnavi OSに入っているオリジナルアプリです。どれもGitHubで公開していて、Ubuntu系列の他のシステムでもご利用いただけます。
+            Motivnavi OSに入っているオリジナルアプリです。どれもGitHubで公開していて、Ubuntu系列の他のシステムでもご利用いただけます（Motivnavi LinkはAndroidスマホ用のアプリです）。
           </p>
           <ul class="app-grid">
             <li>
@@ -1128,6 +1171,22 @@
                 <img src="/icons/cast/icon-192.png" alt="" width="64" height="64" loading="lazy" />
                 <span class="app-card-name">Motivnavi Cast</span>
                 <span class="app-card-desc">YouTubeのキャスト受信と、スマホ画面のミラーリング・タッチ操作。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/radar/" style="--card-rgb: 255, 77, 85;">
+                <img src="/icons/radar/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">レー探（Linux Radar）</span>
+                <span class="app-card-desc">オービスや取締りスポットに近づくと、音と画面でお知らせ。</span>
+                <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="app-card" href="/link/" style="--card-rgb: 61, 155, 255;">
+                <img src="/icons/link/icon-192.png" alt="" width="64" height="64" loading="lazy" />
+                <span class="app-card-name">Motivnavi Link</span>
+                <span class="app-card-desc">Androidスマホの位置（GPS）を、Bluetoothで自動でMotivnavi OSに転送。</span>
                 <span class="app-card-more">詳しく見る <span aria-hidden="true">→</span></span>
               </a>
             </li>
@@ -1555,6 +1614,58 @@
                 </span>
                 <span class="repo-desc">スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信</span>
                 <span class="repo-path">github.com/jikantoki/motivnavi-cast</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/linux-radar"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">レー探（Linux Radar）</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">オービス・取締りスポットの警報アプリ（Web版の取締スポット一覧：speed.enoki.xyz）</span>
+                <span class="repo-path">github.com/jikantoki/linux-radar</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/motivnavi-link"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">Motivnavi Link</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">スマホのGPSをBluetoothでMotivnavi OSに自動で転送するAndroidアプリ</span>
+                <span class="repo-path">github.com/jikantoki/motivnavi-link</span>
               </a>
             </li>
             <li>

@@ -1,0 +1,23 @@
+{
+  "name": "レー探（Linux Radar）",
+  "short_name": "レー探",
+  "description": "オービス・取締りスポット警報アプリ「レー探（Linux Radar）」の紹介ページ",
+  "lang": "ja",
+  "id": "/radar/",
+  "start_url": "/radar/",
+  "scope": "/radar/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    { "src": "/icons/radar/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/radar/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/radar/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/radar/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/radar/alert.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "オービスに近づいたときの警告" },
+    { "src": "/images/radar/map.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "レー探の地図画面" }
+  ]
+}

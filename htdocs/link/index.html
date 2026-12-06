@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Motivnavi Link | スマホのGPSをMotivnavi OSに自動で転送</title>
+    <meta
+      name="description"
+      content="Motivnavi Linkは、Motivnavi OSのタブレットとBluetoothでつながると、自動でスマホの位置（GPS）を送るAndroidアプリです。GPSの無いタブレットでも、レー探などのアプリで現在地を使えるようになります。"
+    />
+    <meta name="theme-color" content="#15191d" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="canonical" href="https://motivnavi.enoki.xyz/link/" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Motivnavi Link" />
+    <meta property="og:title" content="Motivnavi Link | スマホのGPSをMotivnavi OSに自動で転送" />
+    <meta
+      property="og:description"
+      content="Bluetoothでつながるたびに、スマホのGPSを自動でMotivnavi OSへ。GPSの無いタブレットでもオービス警報「レー探」が使えます。"
+    />
+    <meta property="og:url" content="https://motivnavi.enoki.xyz/link/" />
+    <meta
+      property="og:image"
+      content="https://motivnavi.enoki.xyz/images/link/ogp.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Motivnavi Link" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@jikantoki" />
+    <meta name="twitter:title" content="Motivnavi Link | スマホのGPSをMotivnavi OSに自動で転送" />
+    <meta
+      name="twitter:description"
+      content="Bluetoothでつながるたびに、スマホのGPSを自動でMotivnavi OSへ。GPSの無いタブレットでもオービス警報「レー探」が使えます。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://motivnavi.enoki.xyz/images/link/ogp.jpg"
+    />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/link/manifest.webmanifest" />
+    <link rel="icon" href="/icons/link/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/link/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="/icons/link/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Motivnavi Link" />
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/apps.css" />
+  </head>
+  <body class="theme-app" style="--accent: #3d9bff; --accent-2: #9cc8ff; --accent-rgb: 61, 155, 255;">
+    <header class="topbar">
+      <a class="brand" href="/link/" aria-label="Motivnavi Link トップへ">
+        <img src="/icons/link/favicon-64.png" alt="" width="28" height="28" />
+        <span>Motivnavi Link</span>
+      </a>
+      <nav class="topnav" aria-label="ページ内メニュー">
+        <div class="topnav-links" id="topnavLinks">
+          <a href="#features">特長</a>
+          <a href="#screens">画面</a>
+          <a href="#usage">使い方</a>
+          <a href="#specs">動作環境</a>
+          <a href="#repo">リポジトリ</a>
+          <div class="nav-drop">
+            <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="appsMenu">
+              アプリ紹介
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </button>
+            <div class="nav-drop-menu" id="appsMenu">
+              <a class="nav-drop-all" href="/#apps">アプリ一覧</a>
+              <a href="/welcome/"><img src="/icons/welcome/favicon-64.png" alt="" width="24" height="24" />Motivnavi Welcome</a>
+              <a href="/linux-auto/"><img src="/icons/linux-auto/favicon-64.png" alt="" width="24" height="24" />Linux Auto</a>
+              <a href="/mediablue/"><img src="/icons/mediablue/favicon-64.png" alt="" width="24" height="24" />Mediablue</a>
+              <a href="/updater/"><img src="/icons/updater/favicon-64.png" alt="" width="24" height="24" />Motivnavi Updater</a>
+              <a href="/screentweaks/"><img src="/icons/screentweaks/favicon-64.png" alt="" width="24" height="24" />Motivnavi Screentweaks</a>
+              <a href="/osk/"><img src="/icons/osk/favicon-64.png" alt="" width="24" height="24" />Fcitx5 Osk Ja</a>
+              <a href="/surface/"><img src="/icons/surface/favicon-64.png" alt="" width="24" height="24" />Surface Driver Installer</a>
+              <a href="/cast/"><img src="/icons/cast/favicon-64.png" alt="" width="24" height="24" />Motivnavi Cast</a>
+              <a href="/radar/"><img src="/icons/radar/favicon-64.png" alt="" width="24" height="24" />レー探（Linux Radar）</a>
+              <a href="/link/" aria-current="page"><img src="/icons/link/favicon-64.png" alt="" width="24" height="24" />Motivnavi Link</a>
+            </div>
+          </div>
+          <a href="/">Motivnavi OS</a>
+        </div>
+        <button
+          id="menuBtn"
+          class="menu-btn"
+          type="button"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          aria-controls="topnavLinks"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="menu-icon-open" d="M4 7h16M4 12h16M4 17h16" />
+            <path class="menu-icon-close" d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <a class="download-btn" href="#download" aria-label="ダウンロード">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+          <span class="download-label">ダウンロード</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ヒーロー -->
+      <section class="page-hero app-hero" aria-labelledby="page-title">
+        <div class="container">
+          <img
+            class="app-hero-logo"
+            src="/icons/link/icon-maskable-192.png"
+            alt=""
+            width="96"
+            height="96"
+          />
+          <p class="eyebrow">GPS Link for Android</p>
+          <h1 id="page-title"><span class="en">Motivnavi Link</span></h1>
+          <p class="hero-lead">
+            スマホのGPSを、タブレットへ。<br />
+            Bluetoothでつながるたびに、自動で位置を送ります。
+          </p>
+          <div class="hero-actions">
+            <a class="hero-cta hero-cta--primary" href="#download">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+              ダウンロード
+            </a>
+            <a
+              class="hero-cta"
+              href="https://github.com/jikantoki/motivnavi-link"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+              GitHub
+            </a>
+          </div>
+          <ul class="app-tags" aria-label="対応環境">
+            <li>Androidアプリ（Android 8.0以上）</li>
+            <li>Motivnavi OSに対応</li>
+            <li>無料・オープンソース</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 概要 -->
+      <section class="section app-intro" aria-label="Motivnavi Linkとは">
+        <div class="container">
+          <div class="about-body">
+            <img
+              class="about-logo"
+              src="/icons/link/icon-192.png"
+              alt="Motivnavi Link のアイコン"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div>
+              <p>
+                <strong>Motivnavi Link</strong>は、<strong>Motivnavi OSのタブレットとBluetoothでつながると、自動でスマホの位置（GPS）を送る</strong>Androidアプリです。
+              </p>
+              <p>
+                カーナビにする中古の2 in 1タブレットには、GPSが付いていないものがほとんどです。Motivnavi Linkを入れておけば、乗り込んでBluetoothがつながるだけで、オービス警報<a href="/radar/">レー探</a>などのアプリがスマホの位置を使えるようになります。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 特長 -->
+      <section
+        id="features"
+        class="section features"
+        aria-labelledby="features-title"
+      >
+        <div class="container">
+          <h2 id="features-title" class="section-title">
+            <span class="en">Features</span>特長
+          </h2>
+
+          <ul class="feature-grid">
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 7l10 10-5 4V3l5 4L7 17" />
+                </svg>
+              </div>
+              <h3>つながったら、自動で送信</h3>
+              <p>
+                タブレットとBluetoothでつながると、自動で位置の送信を始め、切れると止まります。
+              </p>
+              <p>
+                一度設定すれば、アプリを開く必要はありません。いつものように乗り込むだけです。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="5" width="20" height="14" rx="2" /><path d="M12 9v3M12 15h.01" />
+                </svg>
+              </div>
+              <h3>GPSの無いタブレットでも</h3>
+              <p>
+                カーナビにする2 in 1タブレットにGPSが無くても、スマホのGPSで現在地を使えます。
+              </p>
+              <p>
+                Bluetoothで音楽を聴くためにつないでいるスマホなら、そのまま使えます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="17" height="10" rx="2" /><path d="M22 11v2" /><path d="M6 10v4M10 10v4" />
+                </svg>
+              </div>
+              <h3>電池にやさしい</h3>
+              <p>
+                GPSを使うのは、タブレットとつながっている間だけです。
+              </p>
+              <p>
+                タブレット側の対応アプリに5分つながらなければ自動で止まり、通知の［停止］からも止められます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <h3>位置はタブレットにだけ</h3>
+              <p>
+                位置情報は、Bluetoothでつながったタブレットにだけ送ります。インターネットには送信しません。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </div>
+              <h3>対応アプリ</h3>
+              <p>
+                Motivnavi OSのオービス警報アプリ<a href="/radar/">レー探（Linux Radar）</a>に対応しています。
+              </p>
+              <p>
+                対応アプリは、Motivnavi Linkの「対応アプリ一覧」で確認できます。
+              </p>
+            </li>
+
+            <li class="feature">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+                </svg>
+              </div>
+              <h3>標準的な形式で送信</h3>
+              <p>
+                BluetoothのRFCOMMで、1秒ごとにNMEA形式（<code>$GPRMC</code>・<code>$GPGGA</code>）の位置を送ります。
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 画面 -->
+      <section
+        id="screens"
+        class="section screenshots"
+        aria-labelledby="screens-title"
+      >
+        <div class="container">
+          <h2 id="screens-title" class="section-title">
+            <span class="en">Screenshots</span>画面
+          </h2>
+          <div class="app-shots app-shots--single">
+            <figure class="shot">
+              <a
+                class="shot-link"
+                href="/images/radar/status-nogps.jpg"
+                data-full="/images/radar/status-nogps.webp"
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="
+                      /images/radar/status-nogps-800.webp  800w,
+                      /images/radar/status-nogps.webp     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                  />
+                  <img
+                    src="/images/radar/status-nogps-800.jpg"
+                    srcset="
+                      /images/radar/status-nogps-800.jpg  800w,
+                      /images/radar/status-nogps.jpg     1280w
+                    "
+                    sizes="(max-width: 820px) 100vw, 540px"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                    alt="レー探の状態画面。現在地が取得できていないことと、GPS受信機かMotivnavi Linkでつなぐ方法、Motivnavi Link入手用のQRコードが表示されている"
+                  />
+                </picture>
+              </a>
+              <figcaption>
+                タブレット側（レー探）の画面。GPSがつながっていないときは、Motivnavi Linkの入手用QRコードを表示します。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 使い方 -->
+      <section id="usage" class="section howto" aria-labelledby="usage-title">
+        <div class="container">
+          <h2 id="usage-title" class="section-title">
+            <span class="en">How to Use</span>使い方
+          </h2>
+
+          <h3 class="howto-phase"><span class="en">Setup</span>はじめに一度だけ設定する</h3>
+          <ol class="howto-steps" style="counter-reset: howto 0">
+            <li class="howto-step">
+              <h3>タブレットとスマホをペアリング</h3>
+              <p>タブレットの<a href="/radar/">レー探</a>の「スマホ連携」で［Bluetoothを準備する］→［スマホとペアリングする］を押し、スマホのBluetooth設定でタブレットを選びます。</p>
+            </li>
+            <li class="howto-step">
+              <h3>Motivnavi Linkを入れて権限を許可</h3>
+              <p>下のQRコードかボタンからインストールして開き、表示に従って権限を許可します（位置情報「常に許可」・付近のデバイス・通知）。</p>
+              <p class="spec-remark">「電池の最適化をオフにする」もおすすめです。</p>
+            </li>
+            <li class="howto-step">
+              <h3>接続先を選ぶ</h3>
+              <p>［接続先を選ぶ］でタブレットを選び、表示される確認画面で許可します。</p>
+            </li>
+            <li class="howto-step">
+              <h3>あとは乗り込むだけ</h3>
+              <p>以後は、タブレットとBluetoothがつながるたびに自動で送信が始まり、切れると止まります。送信中は通知が出ます。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ダウンロード -->
+      <section
+        id="download"
+        class="section app-download"
+        aria-labelledby="download-title"
+      >
+        <div class="container">
+          <h2 id="download-title" class="section-title">
+            <span class="en">Download</span>ダウンロード
+          </h2>
+
+          <div class="app-dl-grid">
+            <div class="spec-card">
+              <p class="app-dl-label">スマホで読み取る</p>
+              <h3>QRコード</h3>
+              <p>
+                <img src="/images/link/qr.png" alt="Motivnavi LinkのAPKをダウンロードするQRコード" width="172" height="172" loading="lazy" style="display:block; background:#fff; padding:8px; border-radius:12px;" />
+              </p>
+              <p class="spec-remark">タブレットのレー探の「状態」画面にも、同じQRコードが出ます。</p>
+            </div>
+
+            <div class="spec-card app-dl-main">
+              <p class="app-dl-label">Androidスマホをお使いの方</p>
+              <h3>APKをダウンロード</h3>
+              <p>
+                スマホでボタンを押すとAPKファイルをダウンロードします。開いてインストールしてください。
+              </p>
+              <p class="spec-remark">
+                初めての場合は、ブラウザーなどに「提供元不明のアプリ」のインストールを許可する必要があります。
+              </p>
+              <a class="dl-btn" href="https://github.com/jikantoki/motivnavi-link/raw/main/app-release.apk">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
+                APKをダウンロード
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 動作環境 -->
+      <section id="specs" class="section specs" aria-labelledby="specs-title">
+        <div class="container">
+          <h2 id="specs-title" class="section-title">
+            <span class="en">Requirements</span>動作環境
+          </h2>
+          <div class="spec-table-wrap">
+            <table class="spec-table app-spec-table">
+              <tbody>
+                <tr>
+                  <th scope="row">スマホ</th>
+                  <td>Android 8.0以上<small>位置情報・付近のデバイス（Bluetooth）・通知の権限を使います</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">タブレット</th>
+                  <td>Motivnavi OS（<a href="/radar/">レー探</a>などの対応アプリ）<small>BluetoothでペアリングしておきRFCOMMで受信します</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">通信</th>
+                  <td>Bluetoothのみ<small>位置情報はインターネットに送信しません</small></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-card howto-warn app-warn">
+            <h2>ご注意</h2>
+            <p>送信中はスマホのGPSを使うため、電池の減りが早くなります。長時間使うときは充電しながらお使いください。</p>
+            <p>機種によっては、電池の最適化によって自動で送信が始まらないことがあります。その場合は電池の最適化をオフにしてください。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- リポジトリ -->
+      <section id="repo" class="section repos" aria-labelledby="repo-title">
+        <div class="container">
+          <h2 id="repo-title" class="section-title">
+            <span class="en">Repository</span>リポジトリ
+          </h2>
+          <ul class="repo-grid">
+            <li>
+              <a
+                class="repo-card"
+                href="https://github.com/jikantoki/motivnavi-link"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="repo-head">
+                  <svg class="repo-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"
+                    />
+                    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+                    <path d="M9 7h6M9 10.5h4" />
+                  </svg>
+                  <span class="repo-name">Motivnavi Link</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                    />
+                  </svg>
+                </span>
+                <span class="repo-desc">スマホのGPSをBluetoothでMotivnavi OSに転送するAndroidアプリ</span>
+                <span class="repo-path">github.com/jikantoki/motivnavi-link</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/radar/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/radar/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">レー探（Linux Radar）</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">Motivnavi Linkから受け取った位置で、オービス・取締りスポットをお知らせ</span>
+                <span class="repo-path">motivnavi.enoki.xyz/radar/</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/favicon-64.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">Motivnavi OS</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">中古の2 in 1タブレットをカーナビに生まれ変わらせるLinux派生OS。</span>
+                <span class="repo-path">motivnavi.enoki.xyz</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="repo-card"
+                href="/about/"
+              >
+                <span class="repo-head">
+                  <img
+                    class="app-os-icon"
+                    src="/icons/enoki-192.png"
+                    alt=""
+                    width="24"
+                    height="24"
+                  />
+                  <span class="repo-name">製作者</span>
+                  <svg class="repo-ext" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+                <span class="repo-desc">エノキ電気（ENOKI ELECTRONICS）。不具合やご質問などがあれば、お気軽にご連絡ください。</span>
+                <span class="repo-path">motivnavi.enoki.xyz/about/</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="写真の拡大表示">
+      <button type="button" class="lightbox-close" aria-label="閉じる">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <img alt="" />
+    </dialog>
+
+    <footer class="footer">
+      <div class="container">
+        <img src="/icons/link/favicon-64.png" alt="" width="24" height="24" />
+        <p>
+          Motivnavi Link &copy; <span id="year">2026</span> エノキ電気 ・
+          <a href="/">Motivnavi OS</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
