@@ -28,10 +28,10 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 | ![Android Autoの画面](htdocs/images/screenshots/aa-map-music-800.jpg) | ![ホーム画面](htdocs/images/screenshots/desktop-home-800.jpg) | ![アプリメニューとスクリーンキーボード](htdocs/images/screenshots/desktop-launcher-keyboard-800.jpg) |
 | 音楽の再生とGoogleマップのナビを1画面で同時に表示。                   | 大きな時計と日付、よく使うアプリを並べて表示。                | タッチだけでアプリの起動や文字入力ができます。                                                       |
 
-| Motivnavi OSへようこそ                                               | Linux Auto                                                  |
-| -------------------------------------------------------------------- | ----------------------------------------------------------- |
-| ![Motivnavi OSへようこそ](htdocs/images/screenshots/welcome-800.jpg) | ![Linux Auto](htdocs/images/screenshots/linux-auto-800.jpg) |
-| 各機能をワンタップで起動。                                           | USB・Wi-Fiを選んで、ワンクリックでAndroid Autoに接続。      |
+| Motivnavi OSへようこそ                                               | Linux Auto                                                  | レー探 |
+| -------------------------------------------------------------------- | ----------------------------------------------------------- | --- |
+| ![Motivnavi OSへようこそ](htdocs/images/screenshots/welcome-800.jpg) | ![Linux Auto](htdocs/images/screenshots/linux-auto-800.jpg) | ![レー探でオービス警報](htdocs/images/screenshots/radar-alert-800.jpg) |
+| 各機能をワンタップで起動。                                           | USB・Wi-Fiを選んで、ワンクリックでAndroid Autoに接続。      | レー探でオービス警報。近づくと残り距離と今の速度を大きく表示。 |
 
 | Castify                                               | スクリーン設定                                                     | Motivnavi Cast ミラーリング |
 | ----------------------------------------------------- | ------------------------------------------------------------------ | --- |
