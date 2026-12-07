@@ -106,6 +106,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Motivnavi Penguins Eggs](https://github.com/jikantoki/motivnavi-penguins-eggs-d) | Motivnavi OSのインストール画面及びインストール用スクリプト |
 | [Welcome to Motivnavi](https://github.com/jikantoki/motivnavi-welcome)        | Motivnavi OSの全てがわかるスタートアプリ（紹介ページ：[/welcome/](https://motivnavi.enoki.xyz/welcome/)） |
 | [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター（紹介ページ：[/updater/](https://motivnavi.enoki.xyz/updater/)） |
+| [Motivnavi Chromium Settings](https://github.com/jikantoki/motivnavi-chromium-settings) | Chromiumの初期設定（日本語・Google検索・ブックマーク） |
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ（紹介ページ：[/screentweaks/](https://motivnavi.enoki.xyz/screentweaks/)） |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール（紹介ページ：[/surface/](https://motivnavi.enoki.xyz/surface/)） |
