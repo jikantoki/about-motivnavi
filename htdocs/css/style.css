@@ -1485,3 +1485,69 @@ strong { color: #fff; font-weight: 700; }
   * { transition: none !important; }
   .hero-feature-cursor { animation: none; }
 }
+
+/* ===== 機能一覧：アイコンとタイトルだけ表示し、詳細はアコーディオン ===== */
+.feature-grid { align-items: start; }
+.feature { padding: 0; overflow: hidden; }
+.feature:hover { transform: none; }
+.feature:has(.feature-acc[open]) { border-color: var(--border-strong); }
+.feature-acc > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  padding: 18px 52px 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  transition: background .2s;
+}
+.feature-acc > summary::-webkit-details-marker { display: none; }
+.feature-acc > summary:hover { background: rgba(90, 169, 255, 0.06); }
+.feature-acc > summary .feature-icon { flex: none; margin-bottom: 0; }
+.feature-acc > summary h3 { margin: 0; font-size: 18px; }
+.feature-body { padding: 4px 24px 24px; }
+
+/* アコーディオン共通の開閉マーク */
+.feature-acc > summary::after,
+.repos-acc > summary::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .2s;
+}
+.feature-acc[open] > summary::after,
+.repos-acc[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+
+/* ===== リポジトリ一覧：セクションまるごとアコーディオン ===== */
+.repos-acc > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  padding: 20px 56px 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color .25s, background .2s;
+}
+.repos-acc > summary::-webkit-details-marker { display: none; }
+.repos-acc > summary:hover { border-color: var(--border-strong); background: rgba(28, 34, 48, 0.9); }
+.repos-acc > summary .section-title { margin: 0; }
+.repos-acc[open] > summary { margin-bottom: 24px; border-color: var(--border-strong); }
+.repos-count { margin-left: auto; color: var(--muted); font-size: 15px; white-space: nowrap; }
+
+@media (max-width: 600px) {
+  .feature-acc > summary { padding: 16px 44px 16px 16px; gap: 14px; }
+  .feature-acc > summary::after,
+  .repos-acc > summary::after { right: 18px; }
+  .feature-body { padding: 4px 18px 20px; }
+  .repos-acc > summary { padding: 18px 44px 18px 18px; }
+}

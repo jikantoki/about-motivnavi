@@ -155,4 +155,19 @@
     lightbox.addEventListener('close', () => { lbImg.removeAttribute('src'); });
   }
 
+  // アコーディオン：ページ内リンク（#repos など）で移動したときは開く
+  const openAccordionFor = (hash) => {
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    const acc = target.closest('details') || target.querySelector('details.repos-acc');
+    if (acc) acc.open = true;
+  };
+  openAccordionFor(location.hash);
+  window.addEventListener('hashchange', () => openAccordionFor(location.hash));
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (link) openAccordionFor(link.getAttribute('href'));
+  });
+
 })();
