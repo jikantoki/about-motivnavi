@@ -25,7 +25,7 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 
 | Android Auto                                                          | ホーム画面                                                    | アプリメニュー                                                                                       |
 | --------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| ![Android Autoの画面](htdocs/images/screenshots/aa-map-music-800.jpg) | ![ホーム画面](htdocs/images/screenshots/desktop-home-800.jpg) | ![アプリメニューとスクリーンキーボード](htdocs/images/screenshots/desktop-launcher-keyboard-800.jpg) |
+| ![Android Autoの画面](htdocs/images/screenshots/aa-map-music-800.jpg) | ![ホーム画面](htdocs/images/screenshots/desktop-home-800.jpg) | ![アプリメニュー](htdocs/images/screenshots/desktop-launcher-800.jpg) |
 | 音楽の再生とGoogleマップのナビを1画面で同時に表示。                   | 大きな時計と日付、よく使うアプリを並べて表示。                | タッチだけでアプリの起動や文字入力ができます。                                                       |
 
 | Motivnavi OSへようこそ                                               | Linux Auto                                                  | レー探 |
