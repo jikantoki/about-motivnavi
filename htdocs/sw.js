@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v56';
+const CACHE_VERSION = 'v57';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -87,6 +87,8 @@ const PRECACHE_URLS = [
   '/icons/cast/icon-maskable-192.png',
   '/images/projects/caramel-os-800.webp',
   '/images/projects/caramel-os-800.jpg',
+  '/images/projects/neko-os-800.webp',
+  '/images/projects/neko-os-800.jpg',
 ];
 
 self.addEventListener('install', (event) => {
