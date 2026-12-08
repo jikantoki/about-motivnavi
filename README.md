@@ -26,7 +26,7 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
 | Android Auto                                                          | ホーム画面                                                    | アプリメニュー                                                                                       |
 | --------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | ![Android Autoの画面](htdocs/images/screenshots/aa-map-music-800.jpg) | ![ホーム画面](htdocs/images/screenshots/desktop-home-800.jpg) | ![アプリメニュー](htdocs/images/screenshots/desktop-launcher-800.jpg) |
-| 音楽の再生とGoogleマップのナビを1画面で同時に表示。                   | 大きな時計と日付、よく使うアプリを並べて表示。                | タッチだけでアプリの起動や文字入力ができます。                                                       |
+| 音楽の再生とGoogleマップのナビを1画面で同時に表示。                   | 大きな時計と日付、よく使うアプリを並べて表示。                | KDE6 Touch Startで、指でなぞってスクロールしながらアプリを起動。                                                       |
 
 | Motivnavi OSへようこそ                                               | Linux Auto                                                  | レー探 |
 | -------------------------------------------------------------------- | ----------------------------------------------------------- | --- |
@@ -68,6 +68,8 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
   **Motivnavi Cast** を利用することで、スマートフォンの画面ミラーリング及び遠隔操作が可能となります。もちろんタッチ操作にも対応しています（Android限定、USBデバッグもしくはWi-Fiデバッグ必須）。
 - **Motivnavi CastでYouTube Castを使う**
   YouTube Castクライアントがプリインストールされており、スマホで操作しながら大画面でYouTubeを楽しむことができます。
+- **タッチでスクロールできるスタートメニュー**
+  プリインストールの **KDE6 Touch Start** で、画面いっぱいのアプリメニューを指でなぞってスクロールできます。標準のKDEのメニューのように、なぞるとアイコンを掴んでしまうことはありません。
 - **アイコンの巨大化とウィンドウの自動最大化**
   運転中のタッチ操作でもストレスのないよう、アイコンは大きめ、ウィンドウはデフォルトで最大化されます。
 - **欲しいアプリは何でもご自由に**
@@ -108,6 +110,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [Motivnavi Updater](https://github.com/jikantoki/motivnavi-updater)           | Motivnavi OSの独自アプリをワンクリックで最新化できるアップデーター（紹介ページ：[/updater/](https://motivnavi.enoki.xyz/updater/)） |
 | [Motivnavi Chromium Settings](https://github.com/jikantoki/motivnavi-chromium-settings) | Chromiumの初期設定（日本語・Google検索・ブックマーク） |
 | [Motivnavi Screentweaks](https://github.com/jikantoki/motivnavi-screentweaks) | カーナビ向けに画面設定をカスタマイズできるアプリ（紹介ページ：[/screentweaks/](https://motivnavi.enoki.xyz/screentweaks/)） |
+| [KDE6 Touch Start](https://github.com/jikantoki/kde6-touch-start) | タッチでスクロールできるKDE Plasma 6用のフルスクリーンのスタートメニュー（紹介ページ：[/touch-start/](https://motivnavi.enoki.xyz/touch-start/)） |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール（紹介ページ：[/surface/](https://motivnavi.enoki.xyz/surface/)） |
 | [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信（紹介ページ：[/cast/](https://motivnavi.enoki.xyz/cast/)） |
@@ -171,7 +174,7 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
-    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ osk/ surface/ radar/ link/
+    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ touch-start/ osk/ surface/ radar/ link/
     │   ├── index.html       # アプリ紹介ページ（/cast/ など）。それぞれ単体でアプリのホームページとしても動作
     │   └── manifest.webmanifest # 各アプリ紹介ページ用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト

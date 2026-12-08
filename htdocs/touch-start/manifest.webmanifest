@@ -1,0 +1,39 @@
+{
+  "name": "KDE6 Touch Start",
+  "short_name": "Touch Start",
+  "description": "KDE6 Touch Start は、KDE Plasma 6 のフルスクリーンのアプリメニュー（アプリケーションダッシュボード）を、タッチスクリーンで使いやすくしたスタートメニューです。指でなぞるとアイコンを掴まずにスクロールし、タップで起動、長押しでメニューを開きます。",
+  "lang": "ja",
+  "id": "/touch-start/",
+  "start_url": "/touch-start/",
+  "scope": "/touch-start/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/touch-start/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/touch-start/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/touch-start/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/touch-start/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
