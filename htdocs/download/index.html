@@ -167,7 +167,7 @@
               <h2>Motivnavi OS</h2>
               <dl class="dl-meta">
                 <dt>バージョン</dt>
-                <dd>v1.3（最新版）</dd>
+                <dd>v1.4.0（最新版）</dd>
                 <dt>ベースOS</dt>
                 <dd>Kubuntu 26.04 LTS</dd>
                 <dt>対応CPU</dt>
@@ -177,9 +177,10 @@
                 <dt>リリースノート</dt>
                 <dd>
                   <ul class="dl-notes">
-                    <li>Surface用ドライバインストーラーの同梱</li>
-                    <li>各種オリジナルソフトの軽微な不具合修正</li>
-                    <li>システムの軽量化</li>
+                    <li>アプリを追加：<a href="/surface/">Surface Driver Installer</a>・<a href="/radar/">レー探（Linux Radar）</a>・<a href="/touch-start/">KDE6 Touch Start</a>・<a href="/cast/">Motivnavi Cast</a></li>
+                    <li>システムUIの若干の変更</li>
+                    <li>スタートメニューのデザインの変更</li>
+                    <li>各種アプリの不具合修正およびOS本体の不具合修正</li>
                   </ul>
                 </dd>
               </dl>
@@ -187,7 +188,7 @@
             <div class="dl-action">
               <a
                 class="dl-btn"
-                href="https://drive.usercontent.google.com/download?id=1ls_IDBtyqG90hvOXkLb5j4_I8FORHahC&amp;export=download&amp;confirm=t"
+                href="https://drive.usercontent.google.com/download?id=1tvCCghzZ7UhYJs0xqvS3GvXFRG2dSaT8&amp;export=download&amp;confirm=t"
                 rel="noopener"
                 target="_blank"
               >
@@ -199,7 +200,7 @@
               <p class="dl-sub">プライマリ（Google Drive）</p>
               <a
                 class="dl-btn dl-btn--mirror"
-                href="https://drive.enoki.xyz/s/kFqL8R495ZR3ryZ/download"
+                href="https://drive.enoki.xyz/s/x6G73PGQdrqFdC5/download"
                 rel="noopener"
                 target="_blank"
               >
@@ -225,6 +226,21 @@
             <ul class="issue-list">
               <li class="issue issue--todo">
                 <div class="issue-head">
+                  <strong>Chromiumの起動時にKDE Walletのパスワード入力画面が表示される</strong>
+                  <span class="issue-status">今後修正予定</span>
+                </div>
+                <div class="issue-body">
+                  <p>
+                    Chromiumを起動すると、「KDE ウォレットサービス」のパスワード入力画面が表示されることがあります。
+                  </p>
+                  <p>
+                    一時的な対処方法として、KDEシステム設定からKDE Walletを開き、新しいウォレットを設定してください。
+                  </p>
+                  <p>この不具合は今後のリリースで修正予定です。</p>
+                </div>
+              </li>
+              <li class="issue issue--todo">
+                <div class="issue-head">
                   <strong>ロック画面でタッチスクリーンキーボードが使えない</strong>
                   <span class="issue-status">今後修正予定</span>
                 </div>
@@ -232,33 +248,6 @@
                   <p>
                     タッチスクリーンのみの環境でログイン時のパスワード入力が必要になると、パスワードを入力できずにログインできなくなります（詰みます）。
                   </p>
-                </div>
-              </li>
-              <li class="issue issue--todo">
-                <div class="issue-head">
-                  <strong>インストーラーでタッチスクリーンキーボードが表示されない</strong>
-                  <span class="issue-status">次リリースで修正</span>
-                </div>
-                <div class="issue-body">
-                  <p>この不具合は次のリリースで修正されます。</p>
-                </div>
-              </li>
-              <li class="issue issue--todo">
-                <div class="issue-head">
-                  <strong>画面の縦横固定がデフォルトで設定されていない</strong>
-                  <span class="issue-status">今後修正予定</span>
-                </div>
-                <div class="issue-body">
-                  <p>この不具合は今後のリリースで修正予定です。</p>
-                </div>
-              </li>
-              <li class="issue issue--todo">
-                <div class="issue-head">
-                  <strong>画面の3秒スリープが初期設定でできない</strong>
-                  <span class="issue-status">今後修正予定</span>
-                </div>
-                <div class="issue-body">
-                  <p>この不具合は今後のリリースで修正予定です。</p>
                 </div>
               </li>
               <li class="issue issue--wontfix">
@@ -276,6 +265,37 @@
                   </p>
                   <p>
                     解決策としては、内蔵スピーカーや内蔵3.5mmジャックでは音声を再生せず、USB-DACまたはBluetooth経由で音楽を再生してください。
+                  </p>
+                </div>
+              </li>
+              <li class="issue issue--fixed">
+                <div class="issue-head">
+                  <strong>インストーラーでタッチスクリーンキーボードが表示されない</strong>
+                  <span class="issue-status">修正済み</span>
+                </div>
+                <div class="issue-body">
+                  <p>この不具合はバージョン1.4.0で修正されました。</p>
+                </div>
+              </li>
+              <li class="issue issue--fixed">
+                <div class="issue-head">
+                  <strong>画面の縦横固定がデフォルトで設定されていない</strong>
+                  <span class="issue-status">修正済み</span>
+                </div>
+                <div class="issue-body">
+                  <p>
+                    <a href="/screentweaks/">Motivnavi Screentweaks</a>（スクリーン設定）から設定できるようになりました。カーナビモードにすると、画面の自動回転がオフになり、縦横が固定されます。
+                  </p>
+                </div>
+              </li>
+              <li class="issue issue--fixed">
+                <div class="issue-head">
+                  <strong>画面の3秒スリープが初期設定でできない</strong>
+                  <span class="issue-status">修正済み</span>
+                </div>
+                <div class="issue-body">
+                  <p>
+                    <a href="/screentweaks/">Motivnavi Screentweaks</a>（スクリーン設定）から設定できるようになりました。カーナビモードにすると、電源が切れて（エンジンを切って）から3秒でスリープします。
                   </p>
                 </div>
               </li>
@@ -327,6 +347,26 @@
           <div class="dl-versions dl-history" id="history">
             <h3>バージョン履歴</h3>
             <ul class="history-list">
+              <li>
+                <div class="history-info">
+                  <p class="history-ver">v1.3</p>
+                  <p class="history-note">Surface用ドライバインストーラーの同梱<br />各種オリジナルソフトの軽微な不具合修正<br />システムの軽量化</p>
+                </div>
+                <div class="history-links">
+                  <a
+                    href="https://drive.usercontent.google.com/download?id=1ls_IDBtyqG90hvOXkLb5j4_I8FORHahC&amp;export=download&amp;confirm=t"
+                    rel="noopener"
+                    target="_blank"
+                    >プライマリ（Google Drive）</a
+                  >
+                  <a
+                    href="https://drive.enoki.xyz/s/kFqL8R495ZR3ryZ/download"
+                    rel="noopener"
+                    target="_blank"
+                    >ミラー（ENOKI Drive）</a
+                  >
+                </div>
+              </li>
               <li>
                 <div class="history-info">
                   <p class="history-ver">v1.2</p>
