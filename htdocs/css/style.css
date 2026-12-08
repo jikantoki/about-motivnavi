@@ -1487,9 +1487,11 @@ strong { color: #fff; font-weight: 700; }
 }
 
 /* ===== 機能一覧：アイコンとタイトルだけ表示し、詳細はアコーディオン ===== */
-.feature-grid { align-items: start; }
-.feature { padding: 0; overflow: hidden; }
-.feature:hover { transform: none; }
+/* アコーディオンを使う一覧（トップページ）だけに効かせる。
+   アプリ紹介ページの「特長」は、カードの余白と同じ行の高さをそろえたまま */
+.feature-grid:has(.feature-acc) { align-items: start; }
+.feature:has(> .feature-acc) { padding: 0; overflow: hidden; }
+.feature:has(> .feature-acc):hover { transform: none; }
 .feature:has(.feature-acc[open]) { border-color: var(--border-strong); }
 .feature-acc > summary {
   display: flex;
