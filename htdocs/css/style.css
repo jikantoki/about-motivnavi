@@ -1530,10 +1530,63 @@ strong { color: #fff; font-weight: 700; }
 .feature-acc > summary h3 { margin: 0; font-size: 18px; }
 .feature-body { padding: 4px 24px 24px; }
 
+/* ===== 寄付について ===== */
+.donate-card {
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.donate-head { display: flex; align-items: center; gap: 18px; }
+.donate-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 120, 150, 0.12);
+  border: 1px solid rgba(255, 120, 150, 0.4);
+  color: #ff8fa8;
+}
+.donate-icon svg { width: 28px; height: 28px; fill: currentColor; stroke: none; }
+.donate-lead { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.7; }
+.donate-acc { margin-top: 18px; border-top: 1px solid var(--border); }
+.donate-acc > summary {
+  position: relative;
+  padding: 16px 40px 4px 0;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.donate-acc > summary::-webkit-details-marker { display: none; }
+.donate-body { padding-top: 10px; color: #c9d2de; }
+.donate-body p { margin: 0 0 14px; }
+.donate-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.donate-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: background .2s;
+}
+.donate-links a:hover { background: rgba(90, 169, 255, 0.1); }
+.donate-links svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) {
+  .donate-card { padding: 20px 18px; }
+  .donate-lead { font-size: 16px; }
+}
+
 /* アコーディオン共通の開閉マーク */
 .feature-acc > summary::after,
 .repos-acc > summary::after,
-.issues-acc > summary::after {
+.issues-acc > summary::after,
+.donate-acc > summary::after {
   content: "";
   position: absolute;
   right: 24px;
@@ -1547,7 +1600,8 @@ strong { color: #fff; font-weight: 700; }
 }
 .feature-acc[open] > summary::after,
 .repos-acc[open] > summary::after,
-.issues-acc[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.issues-acc[open] > summary::after,
+.donate-acc[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
 
 /* ===== リポジトリ一覧：セクションまるごとアコーディオン ===== */
 .repos-acc > summary {
