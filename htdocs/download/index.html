@@ -167,7 +167,7 @@
               <h2>Motivnavi OS</h2>
               <dl class="dl-meta">
                 <dt>バージョン</dt>
-                <dd>v1.4.0（最新版）</dd>
+                <dd>v1.4.1（最新版）</dd>
                 <dt>ベースOS</dt>
                 <dd>Kubuntu 26.04 LTS</dd>
                 <dt>対応CPU</dt>
@@ -177,10 +177,11 @@
                 <dt>リリースノート</dt>
                 <dd>
                   <ul class="dl-notes">
-                    <li>アプリを追加：<a href="/surface/">Surface Driver Installer</a>・<a href="/radar/">レー探（Linux Radar）</a>・<a href="/touch-start/">KDE6 Touch Start</a>・<a href="/cast/">Motivnavi Cast</a></li>
-                    <li>システムUIの若干の変更</li>
-                    <li>スタートメニューのデザインの変更</li>
-                    <li>各種アプリの不具合修正およびOS本体の不具合修正</li>
+                    <li>各種同梱アプリの最新化</li>
+                    <li>ログイン画面でタッチスクリーンキーボードが表示されるよう修正</li>
+                    <li>Chromium起動時にKDE Walletのパスワード入力画面が表示される不具合を修正</li>
+                    <li>画面拡大率150%の設定を初回ログイン時のみに変更（2回目以降はユーザーの設定を上書きしません）</li>
+                    <li>その他、各種アプリおよびOS本体の不具合修正</li>
                   </ul>
                 </dd>
               </dl>
@@ -188,7 +189,7 @@
             <div class="dl-action">
               <a
                 class="dl-btn"
-                href="https://drive.usercontent.google.com/download?id=1tvCCghzZ7UhYJs0xqvS3GvXFRG2dSaT8&amp;export=download&amp;confirm=t"
+                href="https://drive.usercontent.google.com/download?id=1FfQxY7593jNF--bdtJA_t-Izb__1hUlk&amp;export=download&amp;confirm=t"
                 rel="noopener"
                 target="_blank"
               >
@@ -200,7 +201,7 @@
               <p class="dl-sub">プライマリ（Google Drive）</p>
               <a
                 class="dl-btn dl-btn--mirror"
-                href="https://drive.enoki.xyz/s/x6G73PGQdrqFdC5/download"
+                href="https://drive.enoki.xyz/s/kaBre9QGXK9e7AY/download"
                 rel="noopener"
                 target="_blank"
               >
@@ -224,32 +225,6 @@
               <span class="en">Known Issues</span>既知の不具合
             </h2>
             <ul class="issue-list">
-              <li class="issue issue--todo">
-                <div class="issue-head">
-                  <strong>Chromiumの起動時にKDE Walletのパスワード入力画面が表示される</strong>
-                  <span class="issue-status">今後修正予定</span>
-                </div>
-                <div class="issue-body">
-                  <p>
-                    Chromiumを起動すると、「KDE ウォレットサービス」のパスワード入力画面が表示されることがあります。
-                  </p>
-                  <p>
-                    一時的な対処方法として、KDEシステム設定からKDE Walletを開き、新しいウォレットを設定してください。
-                  </p>
-                  <p>この不具合は今後のリリースで修正予定です。</p>
-                </div>
-              </li>
-              <li class="issue issue--todo">
-                <div class="issue-head">
-                  <strong>ロック画面でタッチスクリーンキーボードが使えない</strong>
-                  <span class="issue-status">今後修正予定</span>
-                </div>
-                <div class="issue-body">
-                  <p>
-                    タッチスクリーンのみの環境でログイン時のパスワード入力が必要になると、パスワードを入力できずにログインできなくなります（詰みます）。
-                  </p>
-                </div>
-              </li>
               <li class="issue issue--wontfix">
                 <div class="issue-head">
                   <strong
@@ -273,9 +248,27 @@
             <details class="issues-acc">
               <summary>
                 <span class="issues-acc-title">修正済みの不具合</span>
-                <span class="repos-count">6件</span>
+                <span class="repos-count">8件</span>
               </summary>
               <ul class="issue-list">
+                <li class="issue issue--fixed">
+                  <div class="issue-head">
+                    <strong>Chromiumの起動時にKDE Walletのパスワード入力画面が表示される</strong>
+                    <span class="issue-status">修正済み</span>
+                  </div>
+                  <div class="issue-body">
+                    <p>この不具合はバージョン1.4.1で修正されました。KDE Walletを無効化し、ライブ環境でもインストール後でもパスワード入力画面が表示されなくなりました。</p>
+                  </div>
+                </li>
+                <li class="issue issue--fixed">
+                  <div class="issue-head">
+                    <strong>ロック画面でタッチスクリーンキーボードが使えない</strong>
+                    <span class="issue-status">修正済み</span>
+                  </div>
+                  <div class="issue-body">
+                    <p>この不具合はバージョン1.4.1で修正されました。ログイン画面でタッチスクリーンキーボードが表示されるようになり、タッチスクリーンのみの環境でもパスワードを入力してログインできます。</p>
+                  </div>
+                </li>
                 <li class="issue issue--fixed">
                   <div class="issue-head">
                     <strong>インストーラーでタッチスクリーンキーボードが表示されない</strong>
@@ -356,6 +349,26 @@
           <div class="dl-versions dl-history" id="history">
             <h3>バージョン履歴</h3>
             <ul class="history-list">
+              <li>
+                <div class="history-info">
+                  <p class="history-ver">v1.4.0</p>
+                  <p class="history-note">アプリを追加（Surface Driver Installer・レー探・KDE6 Touch Start・Motivnavi Cast）<br />システムUI・スタートメニューのデザイン変更<br />各種アプリおよびOS本体の不具合修正</p>
+                </div>
+                <div class="history-links">
+                  <a
+                    href="https://drive.usercontent.google.com/download?id=1tvCCghzZ7UhYJs0xqvS3GvXFRG2dSaT8&amp;export=download&amp;confirm=t"
+                    rel="noopener"
+                    target="_blank"
+                    >プライマリ（Google Drive）</a
+                  >
+                  <a
+                    href="https://drive.enoki.xyz/s/x6G73PGQdrqFdC5/download"
+                    rel="noopener"
+                    target="_blank"
+                    >ミラー（ENOKI Drive）</a
+                  >
+                </div>
+              </li>
               <li>
                 <div class="history-info">
                   <p class="history-ver">v1.3</p>
