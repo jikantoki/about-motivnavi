@@ -1,6 +1,6 @@
 // Motivnavi OS - About : Service Worker
 // 内容を更新したら CACHE_VERSION を上げると、古いキャッシュが削除されます
-const CACHE_VERSION = 'v69';
+const CACHE_VERSION = 'v70';
 const CACHE_NAME = `motivnavi-about-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
@@ -18,6 +18,7 @@ const PRECACHE_URLS = [
   '/touch-start/',
   '/osk/',
   '/surface/',
+  '/swap/',
   '/cast/',
   '/radar/',
   '/link/',
@@ -49,6 +50,7 @@ const PRECACHE_URLS = [
   '/icons/touch-start/favicon-64.png',
   '/icons/osk/favicon-64.png',
   '/icons/surface/favicon-64.png',
+  '/icons/swap/favicon-64.png',
   '/icons/cast/favicon-64.png',
   '/icons/radar/favicon-64.png',
   '/icons/link/favicon-64.png',

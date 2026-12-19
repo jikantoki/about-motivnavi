@@ -1,0 +1,39 @@
+{
+  "name": "スワップマネージャー",
+  "short_name": "スワップ",
+  "description": "スワップマネージャーは、Ubuntu系列のLinuxで、スワップファイルの容量をオフ・500MB・1GB・2GB・4GBから選んで変更できるアプリです。Motivnavi OSにプリインストール済み。",
+  "lang": "ja",
+  "id": "/swap/",
+  "start_url": "/swap/",
+  "scope": "/swap/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15191d",
+  "theme_color": "#15191d",
+  "icons": [
+    {
+      "src": "/icons/swap/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/swap/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/swap/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/swap/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -60,6 +60,8 @@ Motivnavi OSは、家に眠らせている中古の2 in 1タブレットをカ�
   Androidアプリ **Motivnavi Link** を入れたスマホとBluetoothでつながると、スマホの位置（GPS）が自動でMotivnavi OSに届きます。GPSの無いタブレットでもレー探が使えます。
 - **Surface用ドライバーのワンクリックインストール**
   プリインストールの **Surface Driver Installer** を使えば、Surfaceシリーズ向けのドライバー（linux-surface）をワンクリックでインストールできます。
+- **スワップの容量をボタンひとつで変更**
+  プリインストールの **スワップマネージャー** を使えば、コマンドを打たずにスワップの容量をオフ・500MB・1GB・2GB・4GBから選んで変更できます。
 - **KDEデスクトップを採用**
   タッチスクリーンとの相性と軽量さを考えて、**KDE Plasma** を採用しました。
 - **KDE Connectでスマホ連携**
@@ -113,6 +115,7 @@ SIMスロットやGPSセンサーを搭載していると、さらに便利で�
 | [KDE6 Touch Start](https://github.com/jikantoki/kde6-touch-start) | タッチでスクロールできるKDE Plasma 6用のフルスクリーンのスタートメニュー（紹介ページ：[/touch-start/](https://motivnavi.enoki.xyz/touch-start/)） |
 | [Fcitx5 Osk Ja](https://github.com/jikantoki/fcitx5-osk-ja)                   | KDE Plasma環境で日本語タッチキーボードを使うためのプログラム（紹介ページ：[/osk/](https://motivnavi.enoki.xyz/osk/)） |
 | [Surface Driver Installer](https://github.com/jikantoki/surface-driver-installer) | Surface用のドライバーをワンクリックでインストール（紹介ページ：[/surface/](https://motivnavi.enoki.xyz/surface/)） |
+| [スワップマネージャー](https://github.com/jikantoki/swap-manager) | スワップの容量を画面から変更（紹介ページ：[/swap/](https://motivnavi.enoki.xyz/swap/)） |
 | [Motivnavi Cast](https://github.com/jikantoki/motivnavi-cast) | スマホ画面のミラーリング・遠隔操作とYouTubeキャストの受信（紹介ページ：[/cast/](https://motivnavi.enoki.xyz/cast/)） |
 | [Linux Radar（レー探）](https://github.com/jikantoki/linux-radar) | オービス・取締りスポットの警報アプリ（紹介ページ：[/radar/](https://motivnavi.enoki.xyz/radar/)、Web版の取締スポット一覧：<https://speed.enoki.xyz>） |
 | [Motivnavi Link](https://github.com/jikantoki/motivnavi-link) | スマホのGPSをBluetoothでMotivnavi OSに自動で転送するAndroidアプリ（紹介ページ：[/link/](https://motivnavi.enoki.xyz/link/)） |
@@ -174,7 +177,7 @@ docker compose up -d --build
     │   └── index.html       # インストール方法ページ（/install/）
     ├── about/
     │   └── index.html       # 製作者情報ページ（/about/）
-    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ touch-start/ osk/ surface/ radar/ link/
+    ├── welcome/ cast/ linux-auto/ mediablue/ updater/ screentweaks/ touch-start/ osk/ surface/ swap/ radar/ link/
     │   ├── index.html       # アプリ紹介ページ（/cast/ など）。それぞれ単体でアプリのホームページとしても動作
     │   └── manifest.webmanifest # 各アプリ紹介ページ用のPWAマニフェスト
     ├── manifest.webmanifest # PWA マニフェスト
